@@ -1,5 +1,5 @@
 // Satu versi = satu cache. Berkas isi memakai nama berisi sidik jari, jadi yang tidak berubah disalin dari cache lama.
-const VERSI = '2026.12.22-51b2', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","isi/952140c00b.bin","isi/09b2ba0fc6.bin","isi/fd6403e70a.bin","isi/3bd9cf49f8.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/05803a5f2b.bin"];
+const VERSI = '2026.12.22-8065', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","isi/6b5edb7cbd.bin","isi/a1a145b67e.bin","isi/fd6403e70a.bin","isi/750d2c70fc.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/372b00b31b.bin"];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(NAMA);
   await Promise.all(BERKAS.map(async f => {

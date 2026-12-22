@@ -32,9 +32,46 @@ const ruang={judul:'Ruang di sekitar bahu',bab:'N03',pasang(el,data,{esc}){let p
  ${[['q',251,136],['s',128,172],['i',262,234]].map(([k,x,y])=>`<g class="ket ${k==p?'pil':''}" role="button" tabindex="0" data-a="ruang" data-v="${k}" aria-pressed="${k==p}" aria-label="${esc(data.ruang[k].nama)}"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="t" cx="${x}" cy="${y}" r="13"/><text class="g" x="${x}" y="${y+5}" text-anchor="middle">${k.toUpperCase()}</text></g>`).join('')}</svg></div>
  <div class="i" aria-live="polite"><h4>${esc(data.ruang[p].nama)}</h4>${dl([['Batas',data.ruang[p].batas],['Isi',data.ruang[p].isi]],esc)}<p class="s">Ketuk Q, S, atau I pada gambar.</p></div></div>`,(a,v)=>{p=v})}};
 
-const otot={judul:'Tebak otot bahu',bab:'N03',pasang(el,data,{esc,kocok}){let L=kocok(data.otot.map((_,i)=>i)),n=0,buka=new Set;
+const otot=(judul,bab)=>({judul,bab,pasang(el,data,{esc,kocok}){let L=kocok(data.otot.map((_,i)=>i)),n=0,buka=new Set;
  const F=[['origo','Origo'],['insersi','Insersi'],['saraf','Saraf'],['fungsi','Fungsi']];
  hidup(el,()=>{const o=data.otot[L[n]];return `<div class="i"><p class="s">Otot ${n+1} dari ${L.length}</p><h4>${esc(o.nama)}</h4><dl aria-live="polite">${F.map(([k,t])=>`<div><dt>${t}</dt><dd>${buka.has(k)?esc(o[k]):`<button class="t" data-a="buka" data-v="${k}" aria-label="Buka ${t.toLowerCase()}">Ketuk untuk membuka</button>`}</dd></div>`).join('')}</dl>${buka.size==4?`<p class="s">${esc(o.catatan)}.</p>`:''}<button class="b" data-a="mundur"${n?'':' disabled'}>Sebelumnya</button> ${buka.size<4?'<button class="b" data-a="semua">Buka semua</button> ':''}<button data-a="maju">${n==L.length-1?'Acak lagi':'Otot berikutnya'}</button></div>`},
- (a,v)=>{if(a=='buka'){buka.add(v);return '[data-a="buka"],[data-a="maju"]'}if(a=='semua'){F.forEach(f=>buka.add(f[0]));return '[data-a="maju"]'}buka.clear();if(a=='mundur'){n--;return '[data-a="maju"]'}if(++n==L.length){L=kocok(L);n=0}})}};
+ (a,v)=>{if(a=='buka'){buka.add(v);return '[data-a="buka"],[data-a="maju"]'}if(a=='semua'){F.forEach(f=>buka.add(f[0]));return '[data-a="maju"]'}buka.clear();if(a=='mundur'){n--;return '[data-a="maju"]'}if(++n==L.length){L=kocok(L);n=0}})}});
 
-export const widget={pleksus,ruang,otot};
+// Gambar dengan titik yang bisa diketuk. dasar(data,esc) menggambar latar; pos: kode -> [x, y, xLabel, yLabel, rata, jari-jari];
+// menyala(kode, terpilih) menentukan titik lain yang ikut kuning. Titik tanpa kasus tetap bisa dipilih, tetapi tidak ditanyakan.
+const peta=(judul,bab,{kotak,pos,awal,dasar,dalam=()=>'',menyala=()=>false})=>({judul,bab,pasang(el,data,{esc,kocok,catat}){
+ const T=data.titik;let pil=awal,kasus=null,jawab=null,sisa=[];
+ const baru=()=>{if(!sisa.length)sisa=kocok(Object.keys(T).filter(k=>T[k].kasus));kasus=sisa.pop();jawab=null};
+ const svg=()=>{const p=kasus?jawab&&kasus:pil,ketuk=!kasus||!jawab;return `<svg viewBox="0 0 ${kotak}" role="group" aria-label="${esc(judul)}">${dasar(data,esc,p)}${Object.entries(pos).map(([k,[x,y,tx,ty,rata='middle',r=12]])=>{const t=data.label[k].split('|'),d=dalam(k,data,!!kasus&&!jawab);
+  return `<g class="${k==p?'pil ':p&&menyala(k,p)?'on ':''}${ketuk?'ket':''}"${ketuk?` role="button" tabindex="0" data-a="titik" data-v="${k}" aria-pressed="${k==p}" aria-label="${esc(kasus?t.join(' '):T[k].nama)}"`:''}><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="t" cx="${x}" cy="${y}" r="${r}"/>${d?`<text class="g" x="${x}" y="${y+5}" text-anchor="middle">${esc(d)}</text>`:''}${tx==null?'':t.map((s,i)=>`<text x="${tx}" y="${ty+i*17}" text-anchor="${rata}">${esc(s)}</text>`).join('')}</g>`}).join('')}</svg>`};
+ const info=()=>{if(!kasus){const x=T[pil];return `<h4>${esc(x.nama)}</h4>${dl(x.baris.map(([a,b])=>[esc(a),b]),esc)}<p class="s">${esc(x.sumber)}</p><button data-a="tebak">${esc(data.tombol)}</button>`}
+  const x=T[kasus];return `<h4>${esc(data.tanya)}</h4><p>${esc(x.kasus)}</p>${jawab?`<p><b>${jawab==kasus?'Benar':'Belum tepat'}: ${esc(x.nama)}.</b>${jawab==kasus?'':` Anda memilih ${esc(T[jawab].nama)}.`}</p>${dl(x.baris.map(([a,b])=>[esc(a),b]),esc)}<button data-a="tebak">Kasus lain</button> `:'<p class="s">Ketuk titiknya pada gambar.</p>'}<button class="b" data-a="jelajah">Kembali menjelajah</button>`};
+ hidup(el,()=>`<div class="d"><div class="f">${svg()}</div><div class="i" aria-live="polite">${info()}</div></div><p class="s">${esc(data.catatan)}</p>`,
+  (a,v)=>{if(a=='tebak'){baru();return '[data-a="titik"]'}if(a=='jelajah'){kasus=null;return '[data-a="tebak"]'}if(kasus){jawab=v;catat(T[kasus].soal,v==kasus);return '[data-a="tebak"]'}pil=v})}});
+
+const TULANG='#8d857a',URUT=['kap','rad','epm','tro','ole','epl'];
+const osifikasi=peta('Osifikasi siku','N04',{kotak:'400 400',awal:'epm',
+ pos:{kap:[156,212,20,232,'start',19],rad:[150,284,20,304,'start',17],epm:[290,166,306,146,'start',14],tro:[226,216,262,246,'start',19],ole:[214,152,214,120,'middle',16],epl:[110,166,96,140,'end',12]},
+ dalam:(k,d,tanya)=>tanya?'?':d.usia[k],menyala:(k,p)=>URUT.indexOf(k)<=URUT.indexOf(p),
+ dasar:()=>`<g fill="${TULANG}"><path d="M172 12h60c-2 66 8 100 62 132q12 20-4 40l-46 4q-44 14-92 0l-44-6q-10-20 4-38c50-30 64-66 60-132z" opacity=".6"/><path d="M126 304q26 10 50 0l-6 26 10 62h-52l8-62z"/><path d="M190 238q34 18 72 0l-4 40-12 114h-46l-2-90z"/></g>`});
+
+const jepitan=peta('Jepitan saraf lengan','N05',{kotak:'400 560',awal:'ctu',
+ pos:{spi:[92,96,92,60],pin:[84,262,84,292],war:[70,410,84,372],pro:[200,214,200,248],ain:[232,326,250,331,'start'],ctu:[200,470,200,500],kub:[316,196,316,226],guy:[306,470,306,500]},
+ dasar:({bingkai:b},esc,p)=>{const n=(d,k)=>`<path class="e${k.includes(p)?' on':''}" d="${d}"/>`;
+  return `<path d="M34 36C28 130 40 176 26 226 20 300 44 380 40 450L36 556H364L362 450C358 380 384 300 376 226 360 176 372 130 366 36Z" fill="#8a5a4c" opacity=".35"/><g stroke="#aab6bc" stroke-dasharray="3 6" opacity=".7"><path d="M20 180H380M30 436H370"/></g><text class="k" x="392" y="174" text-anchor="end">${esc(b[3])}</text><text class="k" x="392" y="430" text-anchor="end">${esc(b[4])}</text>
+  ${n('M112 40Q88 70 92 96Q96 160 84 206','spi')}${n('M84 206V340','spi pin')}${n('M84 206Q58 250 62 320Q64 380 70 410V520','spi war')}${n('M200 40V214','x')}${n('M200 214V470V540','pro')}${p=='ctu'?n('M200 470V540','ctu'):''}${n('M200 268Q232 280 232 326V400','pro ain')}${n('M290 40Q300 130 316 196','x')}${n('M316 196Q306 320 306 470V540','kub')}${p=='guy'?n('M306 470V540','guy'):''}
+  <text class="k" x="112" y="26" text-anchor="middle">${esc(b[0])}</text><text class="k" x="200" y="26" text-anchor="middle">${esc(b[1])}</text><text class="k" x="290" y="26" text-anchor="middle">${esc(b[2])}</text>`}});
+
+const kompartemen=peta('Kompartemen ekstensor','N05',{kotak:'400 300',awal:'1',
+ pos:{1:[356,178,356,212],2:[306,102,322,58],3:[244,84,250,54],4:[190,92,186,40],5:[126,110,114,82],6:[60,152,50,122]},
+ dalam:k=>k,
+ dasar:({bingkai:b},esc)=>`<path d="M30 180C30 90 140 60 230 62 330 64 384 120 382 190 380 260 300 284 200 284 100 284 30 260 30 180Z" fill="#8a5a4c" opacity=".35"/><path d="M156 172Q158 122 214 122L262 118 276 96 290 122Q340 130 338 178 334 226 250 228 160 228 156 172Z" fill="#e9dccb"/><path d="M62 190Q62 152 100 150 142 150 144 188 142 226 102 228 62 226 62 190Z" fill="#e9dccb"/><text class="g" x="246" y="182" text-anchor="middle">${esc(b[0])}</text><text class="g" x="103" y="195" text-anchor="middle">${esc(b[1])}</text><text class="g" x="276" y="140" text-anchor="middle">${esc(b[2])}</text>`});
+
+const WARNA={1:'#5b8f63',2:'#b8673a',3:'#7d6a9c',4:'#a5577f',5:'#a98a35',t1:'#5b8f63',t2:'#b8673a',t3:'#6a4f7a'};
+const zona=peta('Zona tendon fleksor','N06',{kotak:'400 500',awal:'2',
+ pos:{1:[150,92],2:[150,170],3:[150,268],4:[176,374],5:[176,456],t1:[352,196],t2:[318,250],t3:[256,318]},
+ dalam:(k,d)=>d.label[k].replace('T-',''),
+ dasar:({bingkai:b},esc,p)=>{const w=(k,d)=>`<path d="${d}" fill="${WARNA[k]}" opacity="${!p||k==p?1:.5}"/>`,F=[[64,92],[122,54],[180,42],[238,66]];
+  return `${F.map(([x,y])=>`<path d="M${x} ${y+38}v-14a24 24 0 0 1 48 0v14z" fill="#8a5a4c" opacity=".7"/>`+w(1,`M${x} ${y+38}h48v26h-48z`)+w(2,`M${x} ${y+64}h48V218h-48z`)).join('')}${w(3,'M64 218H286L296 262 250 270 206 344H84Q62 280 64 218Z')}${w('t3','M296 262L250 270 206 344H262Q296 320 318 290Z')}${w('t2','M296 262L318 290 352 236 326 214Z')}${w('t1','M326 214L352 236 370 206 344 186Z')}<path d="M344 186L370 206Q392 172 376 156 358 150 344 186Z" fill="#8a5a4c" opacity=".7"/>${w(4,'M84 344H262L254 404H98Z')}${w(5,'M98 404H254L262 496H92Z')}<text class="k" x="270" y="408">${esc(b[0])}</text>`}});
+
+export const widget={pleksus,ruang,otot:otot('Tebak otot bahu','N03'),osifikasi,ototLengan:otot('Tebak otot lengan','N04'),jepitan,kompartemen,ototLenganBawah:otot('Tebak otot lengan bawah','N05'),zona,ototTangan:otot('Tebak otot tangan','N06')};
