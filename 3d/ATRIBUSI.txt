@@ -6,3 +6,5 @@ Berkas .glb di folder ini dibagikan dengan lisensi yang sama.
 
 Perubahan yang dibuat: model dipotong per regio dan umumnya hanya sisi kanan yang diambil; permukaan yang sangat rapat disederhanakan; koordinat dibulatkan ke 16 bit; warna diganti per jenis jaringan; serat otot dan bayangan tepi dibuat oleh penampil.
 Koreksi nama: pars ascendens dan descendens trapezius ditukar; ujung origo dan insersi dibalik untuk trapezius, pectoralis minor, serratus anterior, pectoralis major bagian sternokostal, subclavius, scalenus, longus capitis, dan otot suboksipital; "Superior fibular retinaculum" diberi label inferior extensor retinaculum; bercak origo di permukaan anterior ulna diberi label flexor digitorum profundus.
+
+Berkas N02-mini.webp sampai N10-mini.webp adalah gambar kecil yang dirender dari model di atas, dengan lisensi yang sama.
