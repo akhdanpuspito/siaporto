@@ -1,9 +1,9 @@
-// Satu versi = satu cache. Berkas isi memakai nama berisi sidik jari, jadi yang tidak berubah disalin dari cache lama.
-const VERSI = '2026.12.22-8065', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","isi/6b5edb7cbd.bin","isi/a1a145b67e.bin","isi/fd6403e70a.bin","isi/750d2c70fc.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/372b00b31b.bin"];
+// Satu versi = satu cache. Model 3D disimpan halaman di cache terpisah (model3d). Berkas isi memakai nama berisi sidik jari, jadi yang tidak berubah disalin dari cache lama.
+const VERSI = '2026.12.22-f3c9', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","tiga.js","3d/ATRIBUSI.txt","isi/bc64adcef5.bin","isi/b8dad39ea7.bin","isi/fd6403e70a.bin","isi/6eaa3198d9.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/54d40b9587.bin"];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(NAMA);
   await Promise.all(BERKAS.map(async f => {
-    const lama = f.startsWith('isi/') && await caches.match(f);
+    const lama = /^(isi|3d)\//.test(f) && await caches.match(f);
     const r = lama || await fetch(f, { cache: 'no-cache' });
     if (!r.ok) throw new Error(f + ' ' + r.status);
     await c.put(f, r);

@@ -1,0 +1,8 @@
+Model 3D anatomi SiapOrto (N02 sampai N10)
+
+Sumber: Z-Anatomy, https://github.com/LluisV/Z-Anatomy (Resources/Models/FBX), yang berasal dari BodyParts3D, (c) The Database Center for Life Science.
+Lisensi: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+Berkas .glb di folder ini dibagikan dengan lisensi yang sama.
+
+Perubahan yang dibuat: model dipotong per regio dan umumnya hanya sisi kanan yang diambil; permukaan yang sangat rapat disederhanakan; koordinat dibulatkan ke 16 bit; warna diganti per jenis jaringan; serat otot dan bayangan tepi dibuat oleh penampil.
+Koreksi nama: pars ascendens dan descendens trapezius ditukar; ujung origo dan insersi dibalik untuk trapezius, pectoralis minor, serratus anterior, pectoralis major bagian sternokostal, subclavius, scalenus, longus capitis, dan otot suboksipital; "Superior fibular retinaculum" diberi label inferior extensor retinaculum; bercak origo di permukaan anterior ulna diberi label flexor digitorum profundus.

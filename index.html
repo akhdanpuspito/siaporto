@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>SiapOrto</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0e11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SiapOrto"><style>@font-face{font-family:"Hanken Grotesk";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}</style><script>window.PAKET={"versi":"2026.12.22-8065","garam":"gsXPRcYwPgm+KA5cE3v9HQ==","putaran":600000,"berkas":{"bab":"isi/6b5edb7cbd.bin","kartu":"isi/a1a145b67e.bin","klasifikasi":"isi/fd6403e70a.bin","soal":"isi/750d2c70fc.bin","kasus":"isi/3eafda1272.bin","alur-A":"isi/5b65d5c84e.bin","alur-S":"isi/211c61ae30.bin","widget-data":"isi/372b00b31b.bin"}}</script><style>.wg{margin:12px 0 20px}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0e11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SiapOrto"><style>@font-face{font-family:"Hanken Grotesk";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}</style><script>window.PAKET={"versi":"2026.12.22-f3c9","garam":"gsXPRcYwPgm+KA5cE3v9HQ==","putaran":600000,"berkas":{"bab":"isi/bc64adcef5.bin","kartu":"isi/b8dad39ea7.bin","klasifikasi":"isi/fd6403e70a.bin","soal":"isi/6eaa3198d9.bin","kasus":"isi/3eafda1272.bin","alur-A":"isi/5b65d5c84e.bin","alur-S":"isi/211c61ae30.bin","widget-data":"isi/54d40b9587.bin"}}</script><style>.wg{margin:12px 0 20px}
 .wg .wg{margin:0}
 .wg *{box-sizing:border-box;min-width:0}
 .wg .d{display:grid;gap:16px}
@@ -33,6 +33,26 @@
 .wg .on circle.t{fill:#ffd04a}
 .wg .pil circle.t{fill:#fff;stroke:#ffd04a;stroke-width:5}
 @media(min-width:820px){.wg .d{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.m3 .pg{position:relative;height:min(66vh,130vw);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.m3 canvas{display:block;width:100%;height:100%;outline-offset:-3px}
+.m3 .pg svg,.m3 .lb{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.m3 .pg svg path{stroke:#222;stroke-width:1;fill:none}
+.m3 .pg svg circle{fill:#222}
+.m3 .lb span{position:absolute;max-width:29%;min-width:min-content;font-size:12px;line-height:1.15;color:#111;font-weight:600;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.m3 .lb .ki{left:5px}
+.m3 .lb .ka{right:5px;text-align:right}
+.m3 .lb .p{color:#8a3b00;font-weight:800}
+.wg.m3 .lp{position:absolute;top:0;right:4px;min-height:40px;padding:4px 10px;font-size:13px;background:#fff;color:#111;border-color:#bbb}
+.m3 .pn{display:grid;gap:12px;margin-top:12px}
+.m3 .br{display:flex;flex-wrap:wrap;gap:6px}
+.wg.m3 .br button{min-height:42px;margin:0;padding:6px 12px;font-size:15px;font-weight:600}
+.wg.m3 .br button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.m3 .df{max-height:240px;overflow:auto;margin-top:8px}
+.m3 input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.m3.penuh{position:fixed;inset:0;z-index:99;margin:0;background:var(--bg);display:flex;flex-direction:column}
+.m3.penuh .pg{flex:1;height:auto;border-radius:0}
+.m3.penuh .pn{max-height:38vh;overflow:auto;margin:0;padding:10px 12px}
+@media(min-width:820px){.m3 .lb span{font-size:14px;max-width:24%}.m3 .pg{height:min(72vh,760px)}}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1013);--ink:light-dark(#16191d,#e9ebec);--mut:light-dark(#5a626b,#9aa3ab);--line:light-dark(#dde1e4,#2a3036);--soft:light-dark(#f3f4f5,#171b1f);--A:light-dark(#b42318,#ff8a7a);--S:light-dark(#1f4e8c,#8dbbf5);--T:light-dark(#7a4b00,#f0be63);--N:light-dark(#0b625c,#6fd0c6);--film:#0a0e11;--bone:#e6ecee;--ok:light-dark(#0f6b3c,#6fd19b)}
@@ -50,7 +70,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>window.TERBUKA={"N02.glb":{"f":"3d/N02-9b9d749fd0.glb.gz","b":5387392},"N03.glb":{"f":"3d/N03-04fad36236.glb.gz","b":4343727},"N04.glb":{"f":"3d/N04-17821a805f.glb.gz","b":1915198},"N05.glb":{"f":"3d/N05-0ce06d3a79.glb.gz","b":1926342},"N06.glb":{"f":"3d/N06-75de18955a.glb.gz","b":2088743},"N07.glb":{"f":"3d/N07-2cc12f34a0.glb.gz","b":2684088},"N08.glb":{"f":"3d/N08-052e8a4549.glb.gz","b":3095227},"N09.glb":{"f":"3d/N09-4563e46597.glb.gz","b":2136908},"N10.glb":{"f":"3d/N10-7f02babc63.glb.gz","b":2224999}}</script></head><body>
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
@@ -209,7 +229,8 @@ const V={
  aplikasi(){const pwa=!!window.PAKET,ios=/iPhone|iPad/.test(navigator.userAgent),pas=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   return `<h1>Aplikasi</h1><p class="mut" id="versi">${pwa?`Versi ${PAKET.versi}. <span id="luring">Memeriksa penyimpanan…</span>`:'Ini versi Claude, yang memerlukan internet.'}</p>
   ${pwa?`<h2>Pasang di HP</h2>${pas?'<p>Sudah terpasang.</p>':ios?'<p>Buka alamat ini di Safari. Ketuk tombol Bagikan, lalu pilih Tambahkan ke Layar Utama.</p>':`<p>Di Chrome, ketuk tombol ini. Bila tidak ada jawaban, buka menu tiga titik lalu pilih Instal aplikasi.</p><button class="btn p" data-do="pasang">Pasang SiapOrto</button>`}
-  <h2 style="margin-top:28px">Pembaruan</h2><p>Aplikasi memeriksa isi baru setiap dibuka saat ada internet. Riwayat belajar tidak ikut terhapus.</p><button class="btn" data-do="periksa">Periksa sekarang</button> <span id="hasilperiksa" class="mut" aria-live="polite"></span>`:''}
+  <h2 style="margin-top:28px">Pembaruan</h2><p>Aplikasi memeriksa isi baru setiap dibuka saat ada internet. Riwayat belajar tidak ikut terhapus.</p><button class="btn" data-do="periksa">Periksa sekarang</button> <span id="hasilperiksa" class="mut" aria-live="polite"></span>${GLB().length?`<h2 style="margin-top:28px">Model 3D tanpa internet</h2><p>Model tersimpan otomatis setelah dibuka sekali. Untuk menyimpan semuanya sekaligus, sebaiknya pakai Wi-Fi.</p><button class="btn" data-do="unduh3d" hidden>Unduh semua model</button> <span id="s3d" class="mut" aria-live="polite"></span>`:''}`:''}
+  ${Object.keys(TERBUKA).length?`<h2 style="margin-top:28px">Sumber model anatomi</h2><p>Model dan gambar 3D diolah dari Z-Anatomy, lisensi CC BY-SA 4.0. <a href="3d/ATRIBUSI.txt" target="_blank" rel="noopener">Rincian perubahan dan lisensi</a></p>`:''}
   <h2 style="margin-top:28px">Pindahkan riwayat belajar</h2><p>Buat kode di HP lama, kirim ke diri sendiri, lalu tempel di HP lain. Riwayat digabung, bukan ditimpa.</p>
   <label for="kode">Kode riwayat</label><textarea class="kode" id="kode" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn" data-do="ekspor">Buat dan salin kode</button><button class="btn" data-do="impor">Gabungkan kode ini</button></div><p id="kodestatus" aria-live="polite" style="margin-top:10px"></p>`},
  bab(){return `<h1>Bab</h1><p class="mut">Tiap bab berisi inti, tabel, jebakan, dan pearl ujian.</p>${Object.entries(SEK).map(([k,n])=>`<h2 class="grp" id="bg${k}">${n}</h2>${BAB.filter(b=>bagian(b)==k).map(liBab).join('')}`).join('')}`},
@@ -267,17 +288,17 @@ const catat=(id,ok)=>{const o=S.q[id]||[0,0,0,0];S.q[id]=[o[0]+(ok?1:0),o[1]+(ok
 const nilaiSim=()=>{if(ses.tutup)return;ses.tutup=1;ses.ids.forEach((id,i)=>ses.jw[i]!=null&&catat(id,ses.jw[i]===0))};
 
 /* ---------- rute ---------- */
-let WG={},WD={};
+let WG={},WD={},BERSIH=[];
 const rapikan=()=>{for(const a of $$('.isi a[href^=http]')){a.target='_blank';a.rel='noopener'}
- for(const e of $$('[data-widget]')){const k=e.dataset.widget;e.classList.add('wg');try{WG[k]?.pasang(e,WD[k],{esc,kocok,catat:(id,ok)=>BANKi[id]&&catat(id,ok)})}catch(x){console.error(x);e.textContent='Gambar interaktif gagal dimuat.'}}
- if(location.hash=='#aplikasi'&&window.PAKET)caches.has('siaporto-'+PAKET.versi).then(a=>{const l=$('#luring');if(l)l.textContent=a?'Siap dibuka tanpa internet.':'Masih mengunduh untuk pemakaian tanpa internet.'});
+ for(const e of $$('[data-widget]')){const k=e.dataset.widget;e.classList.add('wg');try{const f=WG[k]?.pasang(e,WD[k],{esc,kocok,catat:(id,ok)=>BANKi[id]&&catat(id,ok),tiga,model});if(typeof f=='function')BERSIH.push(f)}catch(x){console.error(x);e.textContent='Gambar interaktif gagal dimuat.'}}
+ if(location.hash=='#aplikasi'&&window.PAKET)status3d().catch(()=>{}),caches.has('siaporto-'+PAKET.versi).then(a=>{const l=$('#luring');if(l)l.textContent=a?'Siap dibuka tanpa internet.':'Masih mengunduh untuk pemakaian tanpa internet.'});
  for(const sec of $$('.isi section')){ // subbagian h3 jadi lipatan
    const hs=$$(':scope>h3',sec);hs.forEach((h,i)=>{const d=document.createElement('details'),m=document.createElement('summary');m.innerHTML=h.innerHTML;d.append(m);let n=h.nextSibling;while(n&&n.nodeName!='H3'){const x=n.nextSibling;d.append(n);n=x}h.replaceWith(d);if(!i)d.open=true})}
  for(const t of $$('.isi table')){const h=$$('thead th',t).map(x=>x.textContent);if(h.length>2)for(const r of $$('tbody tr',t))[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.l=h[i]})}
- for(const f of $$('.isi figure')){f.tabIndex=0;f.setAttribute('role','button');const c=$('figcaption',f);c.removeAttribute('aria-hidden');c.textContent='Ketuk untuk memperbesar';alur($('img',f))}};
-const PAK={},alur=async i=>{const n=i.dataset.alur,k=n[0];try{const m=await(PAK[k]??=ambil('alur-'+k).then(L=>new Map(L)));i.src=URL.createObjectURL(new Blob([m.get(n)],{type:'image/svg+xml'}))}catch{delete PAK[k];i.alt='Diagram gagal dimuat. Buka ulang bab ini.'}};
+ for(const f of $$('.isi figure')){f.tabIndex=0;f.setAttribute('role','button');const c=$('figcaption',f);if(c.hasAttribute('aria-hidden')){c.removeAttribute('aria-hidden');c.textContent='Ketuk untuk memperbesar'}else c.append('. Ketuk untuk memperbesar.');alur($('img',f))}};
+const PAK={},alur=async i=>{if(i.dataset.terbuka){i.src=TERBUKA[i.dataset.terbuka].f;return}const n=i.dataset.alur,k=n[0];try{const m=await(PAK[k]??=ambil('alur-'+k).then(L=>new Map(L)));i.src=URL.createObjectURL(new Blob([m.get(n)],{type:'image/svg+xml'}))}catch{delete PAK[k];i.alt='Diagram gagal dimuat. Buka ulang bab ini.'}};
 let lompatKe=null;
-const rute=(diam)=>{clearInterval(timer);const h=location.hash.slice(1)||'beranda';let m,html,akt=h;
+const rute=(diam)=>{clearInterval(timer);for(const f of BERSIH.splice(0))try{f()}catch(x){console.error(x)}const h=location.hash.slice(1)||'beranda';let m,html,akt=h;
  if(m=/^([astn])(\d\d)$/.exec(h)){const id=h.toUpperCase();if(byId[id]){html=V.isiBab(id);akt=id[0]=='N'?'anatomi':'bab'}}
  else if(m=/^k-([\w-]+)$/.exec(h)){fReg='Semua';html=V.klasifikasi();akt='klasifikasi'}
  else if(m=/^daerah-(\w+)$/.exec(h)){html=V.daerah(m[1]);akt='beranda'}
@@ -298,6 +319,7 @@ const aksi={harian(){const j=kocok(jatuh()),K=saringK();mulaiKartu([...j.slice(0
  buka(){ses.buka=1;rute()},maju(){if(ses.jenis=='simulasi'&&ses.i==ses.ids.length-1)nilaiSim();ses.i++;rute()},mundur(){ses.i--;rute()},kasus(){location.hash='kasus'},
  async pasang(){if(!pasangan)return;pasangan.prompt();await pasangan.userChoice;pasangan=null;rute(true)},
  async periksa(){const t=$('#hasilperiksa');t.textContent='Memeriksa…';try{const g=await navigator.serviceWorker.getRegistration();await g.update();t.textContent=g.installing?'Versi baru sedang diunduh.':g.waiting?'Versi baru siap dipakai.':'Sudah versi terbaru.'}catch{t.textContent='Belum bisa memeriksa. Sambungkan internet, lalu coba lagi.'}},
+ async unduh3d(t){t.disabled=true;const e=$('#s3d'),G=GLB();try{for(let i=0;i<G.length;i++){e.textContent=`Mengunduh model ${i+1} dari ${G.length}…`;await simpanan(G[i].f)}await status3d()}catch{await status3d();e.append(' Unduhan terhenti. Periksa internet, lalu coba lagi.')}t.disabled=false},
  async ekspor(){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(S)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let t='';for(const x of b)t+=String.fromCharCode(x);const k=$('#kode');k.value='SO1.'+btoa(t);k.select();try{await navigator.clipboard.writeText(k.value);$('#kodestatus').textContent='Kode sudah disalin.'}catch{$('#kodestatus').textContent='Kode siap. Salin teks di kotak itu.'}},
  async impor(){const e=$('#kodestatus');try{const v=$('#kode').value.replace(/\s/g,'');if(!v.startsWith('SO1.'))throw 0;const j=JSON.parse(await buka(Uint8Array.from(atob(v.slice(4)),c=>c.charCodeAt(0))));const D={c:{},q:{},r:{}};for(const k in D)for(const i in j[k]||{})if(Array.isArray(j[k][i])&&j[k][i].every(Number.isFinite)&&/^[\w-]+$/.test(i))D[k][i]=j[k][i];gabung(S,D);simpan();e.textContent=`Riwayat digabung. ${Object.keys(S.c).length} kartu dan ${Object.keys(S.q).length} soal tercatat.`}catch{e.textContent='Kode tidak terbaca. Pastikan seluruh kode tersalin.'}},
  keluar(){const a=ses?.asal;ses=null;location.hash=a&&a!='#sesi'?a:'latihan';if(location.hash==a)rute()}};
@@ -316,6 +338,13 @@ $('#zx').onclick=()=>Z.close();$('#zg').onclick=()=>{zs=Math.min(2,zs*1.25);skal
 
 /* ---------- muat ---------- */
 const buka=b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+/* berkas terbuka: turunan Z-Anatomy (CC BY-SA), tidak dienkripsi. GLB disimpan di cache sendiri supaya tidak ikut terunduh saat pembaruan. */
+const GLB=()=>Object.values(TERBUKA).filter(t=>t.f.includes('.glb')),MB=b=>(b/1e6).toFixed(1).replace('.',','),tiga=()=>import('./tiga.js');
+const simpanan=async f=>{const c=window.PAKET&&await caches.open('model3d').catch(()=>null);let r=await c?.match(f);if(!r){r=await fetch(f);if(!r.ok)throw r.status;await c?.put(f,r.clone()).catch(()=>{})}return r};
+const model=async n=>{const t=TERBUKA[n+'.glb'];if(!t)throw Error('Model belum tersedia.');let r;try{r=await simpanan(t.f)}catch{throw Error('Model 3D ini belum tersimpan. Sambungkan internet, lalu coba lagi.')}
+ const b=t.f.endsWith('.json')?ub((await r.json()).b64):await r.arrayBuffer();return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+const status3d=async()=>{const e=$('#s3d');if(!e)return;const c=await caches.open('model3d'),ada=new Set((await c.keys()).map(r=>r.url)),url=t=>new URL(t.f,location.href).href,G=GLB(),k=G.filter(t=>!ada.has(url(t)));
+ e.textContent=k.length?`${G.length-k.length} dari ${G.length} model tersimpan. Sisanya ${MB(k.reduce((a,t)=>a+t.b,0))} MB.`:`Semua model tersimpan (${MB(G.reduce((a,t)=>a+t.b,0))} MB).`;$('[data-do=unduh3d]').hidden=!k.length;const pakai=new Set(G.map(url));for(const u of ada)if(!pakai.has(u))c.delete(u)};
 let kunci=null;const KK='siaporto-kunci',b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const pakaiKunci=async raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 const turunkan=async sandi=>crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub(PAKET.garam),iterations:PAKET.putaran},await crypto.subtle.importKey('raw',new TextEncoder().encode(sandi.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveBits']),256);
