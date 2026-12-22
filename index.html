@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>SiapOrto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0e11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SiapOrto"><style>@font-face{font-family:"Hanken Grotesk";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}</style><script>window.PAKET={"versi":"2026.12.22-51b2","garam":"gsXPRcYwPgm+KA5cE3v9HQ==","putaran":600000,"berkas":{"bab":"isi/952140c00b.bin","kartu":"isi/09b2ba0fc6.bin","klasifikasi":"isi/fd6403e70a.bin","soal":"isi/3bd9cf49f8.bin","kasus":"isi/3eafda1272.bin","alur-A":"isi/5b65d5c84e.bin","alur-S":"isi/211c61ae30.bin","widget-data":"isi/05803a5f2b.bin"}}</script><style>.wg{margin:12px 0 20px}
+.wg .wg{margin:0}
+.wg *{box-sizing:border-box;min-width:0}
+.wg .d{display:grid;gap:16px}
+.wg .i{background:var(--soft);border-radius:14px;padding:16px}
+.wg .f{background:#0a0e11;border-radius:14px;padding:10px}
+.wg h4{margin:0 0 6px;font-size:21px;line-height:1.2}
+.wg p{margin:8px 0}
+.wg .s{color:var(--mut);font-size:14px}
+.wg dl{margin:0 0 8px}
+.wg dl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wg dt{color:var(--mut)}
+.wg dd{margin:0;font-weight:500}
+.wg button{min-height:46px;border:1px solid var(--ink);border-radius:10px;padding:8px 15px;margin:4px 0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+.wg button.b{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.wg button.t{width:100%;min-height:44px;margin:0;text-align:left;font-weight:400;background:var(--bg);color:var(--mut);border-color:var(--line)}
+.wg button:disabled{opacity:.45;cursor:default}
+.wg svg{display:block;width:100%;max-width:520px;margin:auto;touch-action:manipulation}
+.wg svg text{font:700 16px "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;fill:#fff;paint-order:stroke;stroke:#0a0e11;stroke-width:5px;stroke-linejoin:round}
+.wg svg .k{font-weight:400;fill:#aab6bc}
+.wg svg .g{fill:#16191d;stroke:none}
+.wg svg [data-a]{cursor:pointer;outline:0}
+.wg svg [data-a]:focus-visible .t{stroke:#fff;stroke-width:4}
+.wg .h{fill:none;stroke:#0a0e11;stroke-width:11}
+.wg .e{fill:none;stroke:#6d7c84;stroke-width:6;stroke-linecap:round}
+.wg .e.on{stroke:#ffd04a}
+.wg circle.t{fill:#6d7c84;stroke:#0a0e11;stroke-width:3}
+.wg .ket circle.t{fill:#ffe9ad}
+.wg .on circle.t{fill:#ffd04a}
+.wg .pil circle.t{fill:#fff;stroke:#ffd04a;stroke-width:5}
+@media(min-width:820px){.wg .d{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1013);--ink:light-dark(#16191d,#e9ebec);--mut:light-dark(#5a626b,#9aa3ab);--line:light-dark(#dde1e4,#2a3036);--soft:light-dark(#f3f4f5,#171b1f);--A:light-dark(#b42318,#ff8a7a);--S:light-dark(#1f4e8c,#8dbbf5);--T:light-dark(#7a4b00,#f0be63);--N:light-dark(#0b625c,#6fd0c6);--film:#0a0e11;--bone:#e6ecee;--ok:light-dark(#0f6b3c,#6fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(30px,7vw,44px);font-weight:800}h2{font-size:23px;font-weight:700}h3{font-size:17px;font-weight:700}
+p{margin:0 0 .7em}a{color:inherit}ul,ol{padding-left:1.25em;margin:.3em 0 1em}li{margin:.35em 0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--S);outline-offset:2px;border-radius:6px}
+.w{max-width:1120px;margin:auto;padding-inline:16px}.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:700;text-decoration:none;min-height:46px;background:var(--bg)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+nav.tab{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tab div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:auto}
+nav.tab a{display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;font-size:13px;text-decoration:none;color:var(--mut);font-weight:500}
+nav.tab svg,header svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tab a[aria-current]{color:var(--ink);font-weight:700}nav.tab a[aria-current] svg{stroke-width:2.5}
+main{padding-block:18px 30px;min-height:70vh}
+</style>
+<header><div class="w"><a class="logo" href="#beranda">SiapOrto</a><a class="btn" style="border:0;padding:8px" href="#cari" aria-label="Cari di semua bab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 5 5"/></svg>Cari</a></div></header>
+<main class="w" id="app" tabindex="-1" style="outline:0"><h1>Belajar ortopedi</h1><p class="mut" id="muat">Memuat isi…</p></main>
+<nav class="tab" aria-label="Menu utama"><div>
+<a href="#beranda"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Beranda</a>
+<a href="#bab"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>Bab</a>
+<a href="#anatomi"><svg viewBox="0 0 24 24"><path d="M8.2 8.6a2.6 2.6 0 1 1 .9-4.7 2.6 2.6 0 0 1 4.4 2.8l-1 3 2.2 6 2.2 1.8a2.6 2.6 0 1 1-2.6 3.2 2.6 2.6 0 0 1-3.6-2.9l-1.9-6.6z"/></svg>Anatomi</a>
+<a href="#klasifikasi"><svg viewBox="0 0 24 24"><path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h9"/></svg>Klasifikasi</a>
+<a href="#latihan"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>Latihan</a>
+</div></nav>
+<dialog id="zoom"><div class="zb"><button id="zk" aria-label="Perkecil">−</button><button id="zg" aria-label="Perbesar">+</button><button id="zx">Tutup</button></div><div class="zs"><img alt="Diagram alur diperbesar"></div></dialog>
+<style>
+/* beranda */
+.film{background:var(--film);border-radius:16px;color:var(--bone);overflow:hidden}
+.film svg{display:block;width:100%;max-width:470px;margin:auto;touch-action:manipulation}
+.film text{font:700 14px "Hanken Grotesk",system-ui,sans-serif;fill:#fff}.film .n{font-weight:400;font-size:13px;fill:#aab6bc}
+.film a{cursor:pointer}.film a path.g{stroke:#6d7c84;stroke-width:1;fill:none}.film a circle{fill:#ff6a55;stroke:#0a0e11;stroke-width:2}.film a:hover text:first-of-type,.film a:focus-visible text{text-decoration:underline}
+.home{display:grid;gap:22px}.home>*{align-self:start}
+.kini{display:grid;gap:12px}.kini .big{font-size:50px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--ink))}
+@media(min-width:860px){.home{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px 36px;grid-template-rows:auto 1fr}.film{grid-row:1/3}.home .kini{grid-column:2}.film{grid-column:1}}
+/* daftar */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin-inline:-16px;scrollbar-width:none}.chips button,.chips a{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:500;font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{margin:22px 0 4px;color:var(--mut);font-size:15px;font-weight:700}
+.li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.no{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;background:light-dark(#b42318,#8f2a20)}.S .no,.no.S{background:light-dark(#1f4e8c,#27548d)}.T .no{background:light-dark(#7a4b00,#6e4708)}.N .no{background:light-dark(#0b625c,#11665f)}
+.li b{display:block;line-height:1.25}.done{color:var(--ok);font-weight:700;font-size:14px}
+/* bab */
+.src{font-size:15px;color:var(--mut)}.tagA{color:var(--A);font-weight:700}.tagS{color:var(--S);font-weight:700}.tagT{color:var(--T);font-weight:700}.tagN{color:var(--N);font-weight:700}
+.lompat{position:sticky;top:56px;background:var(--bg);z-index:4;padding-top:10px;margin-bottom:6px}
+.isi section{padding:14px 0 6px}.isi section>h2{margin-bottom:12px}
+.isi table{border-collapse:collapse;width:100%;margin:4px 0 14px;font-size:15.5px}.isi th{text-align:left;font-size:14px;color:var(--mut);padding:6px 10px 6px 0;border-bottom:2px solid var(--ink)}.isi td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.isi td:first-child{font-weight:700}
+.isi details{border-bottom:1px solid var(--line)}.isi summary{list-style:none;cursor:pointer;padding:14px 34px 14px 0;font-weight:700;font-size:17px;position:relative;line-height:1.3}summary::-webkit-details-marker{display:none}.isi summary::after{content:"+";position:absolute;right:6px;top:9px;font-size:25px;font-weight:400;line-height:1.2;color:var(--mut)}.isi details[open]>summary::after{content:"−"}
+.isi figure{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:zoom-in;position:relative}.isi figure img{max-width:100%;height:auto;max-height:440px;display:block;margin:auto;object-fit:contain}.isi figcaption{color:#5a626b;font-size:14px;text-align:center;padding-top:8px}
+[class^=callout]{background:var(--soft);border-radius:12px;padding:14px 16px;margin:10px 0 16px}[class^=callout]>:last-child{margin-bottom:0}
+.callout-warn{background:light-dark(#fdeceA,#33191a)}.callout-local{background:light-dark(#e9f0f9,#142234)}.callout-exam{background:light-dark(#fff3d6,#2e2612)}
+[class^=callout]::before{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.callout-warn::before{content:"Perhatian"}.callout-local::before{content:"Konteks Indonesia"}.callout-script::before{content:"Contoh kalimat ke pasien"}
+@media(max-width:640px){.isi thead,.isi colgroup{display:none}.isi table,.isi tbody{display:block}.isi tr{display:block;padding:11px 0;border-bottom:1px solid var(--line)}.isi td{display:block;border:0;padding:1px 0}.isi td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-weight:500}.isi td:first-child::before{content:none!important}}
+.akhir{display:grid;gap:10px;margin:22px 0}.akhir .btn{width:100%}
+/* klasifikasi */
+.kl{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:clip}.kl>summary{list-style:none;cursor:pointer;padding:14px 16px}.kl[open]>summary{border-bottom:1px solid var(--line)}
+.tp{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tp span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:500}
+.kl dl{margin:0;padding:4px 16px 8px}.kl dl div{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.kl dt{font-weight:800;max-width:110px}.kl dd{margin:0}.kl .ct{padding:4px 16px 14px}
+/* aplikasi */
+#kabar{position:fixed;inset:auto 0 calc(72px + env(safe-area-inset-bottom,0px)) 0;z-index:7;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:608px;margin:auto;padding:10px 12px 10px 18px;background:var(--ink);color:var(--bg);border-radius:14px;width:calc(100% - 32px)}#kabar .btn{background:var(--bg);color:var(--ink);border:0;flex:none}
+.masuk{max-width:420px;margin:8vh auto}.masuk input,.kode{width:100%;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:18px;margin:6px 0 12px}.kode{font-size:14px;min-height:96px;resize:vertical;font-family:ui-monospace,monospace;color:inherit}.gagal{color:var(--A);font-weight:700}
+.wg{margin:10px 0 18px}
+/* latihan */
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 22px}.stat div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px;color:var(--mut);line-height:1.3}.stat b{display:block;font-size:31px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0 28px}.modes button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:15px;color:var(--mut)}.modes b{display:block;color:var(--ink);font-size:18px}.modes .p{background:var(--ink);color:light-dark(#c9ced2,#40474d);border-color:var(--ink)}.modes .p b{color:var(--bg)}.modes button:disabled{opacity:.5;cursor:default}
+.ses{max-width:640px;margin:auto}.kartu{border-radius:18px;background:var(--soft);padding:24px 20px;min-height:270px;display:flex;flex-direction:column;justify-content:center;font-size:20px;line-height:1.5;margin:14px 0}
+.kosong{display:inline-block;width:3.6em;height:1.15em;border-radius:5px;background:light-dark(#c3c9ce,#434c54);vertical-align:-.2em}.kartu strong{background:light-dark(#ffe3a3,#5c4710);border-radius:4px;padding:0 3px;font-weight:700}
+.nilai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nilai button{border:1px solid var(--line);border-radius:12px;padding:9px 4px;font-weight:700;line-height:1.25}.nilai small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.ops{display:grid;gap:9px;margin:16px 0}.ops button{text-align:left;border:1px solid var(--line);border-radius:12px;padding:13px 15px;line-height:1.4}.ops .b{border:2px solid var(--ok);font-weight:700}.ops .x{border:2px solid var(--A)}.ops .pil{border:2px solid var(--ink)}.ops button:disabled{cursor:default;color:inherit}
+.soal{font-size:20px;font-weight:700;line-height:1.35;margin:18px 0 0}.bhs{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+#q{width:100%;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:17px}.hs{display:block;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}mark{background:light-dark(#ffe3a3,#5c4710);color:inherit;border-radius:3px}
+#zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:#111}.zs{overflow:auto;height:calc(100dvh - 56px);padding:10px}.zs img{display:block;max-width:none;margin:auto}.zb{height:56px;display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:0 10px;border-bottom:1px solid #ddd}.zb button{min-width:46px;font-weight:700;font-size:17px;border:1px solid #ccc;border-radius:9px}#zx{padding:0 16px}
+</style>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kocok=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let BAB=[],KARTU=[],KLAS=[],SOAL=[],KASUS=[],byId={},ses=null,timer=0;
+const BUKU={A:'Apley',S:'Salter',T:'Tambahan',N:'Anatomi'};
+const bagian=b=>b.buku!='A'?b.buku:b.no<13?'A1':b.no<22?'A2':'A3';
+const SEK={A1:'Apley: ortopedi umum',A2:'Apley: ortopedi regional',A3:'Apley: trauma',S:'Salter',T:'Tambahan: penting untuk ujian'};
+const REG=[['Leher','A17 A28 N02'],['Bahu','A13 A24 N03'],['Siku','A14 A25 N04 N05'],['Pergelangan','A15 A26 N05 N06'],['Tangan','A16 A27 N06'],['Punggung','A18 A28 S11 N02'],['Panggul','A19 A30 S13 N08'],['Pelvis','A29 N07'],['Lutut','A20 A31 N09'],['Kaki','A21 A32 N10']];
+const idsR=r=>r[1].split(' ').filter(i=>byId[i]);
+
+/* ---------- progres: perangkat + akun ---------- */
+const KEY='siaporto1';let S={c:{},q:{},r:{}},cloud=null,simpanKe='Tersimpan di perangkat ini';
+const gabung=(a,b)=>{for(const k of['c','q','r'])for(const i in b?.[k]||{}){const x=b[k][i],y=a[k][i];if(!y||x.at(-1)>y.at(-1))a[k][i]=x}return a};
+try{gabung(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+let tm=0,terakhir='';
+const kirim=()=>{clearTimeout(tm);tm=0;if(!cloud)return;const j=JSON.stringify(S);if(j==terakhir)return;terakhir=j;cloud.set({j}).then(()=>status('Tersimpan di akun Claude Anda')).catch(()=>{terakhir='';status('Belum tersimpan ke akun; aman di perangkat ini')})};
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(cloud){clearTimeout(tm);tm=setTimeout(kirim,1500)}};
+const status=t=>{simpanKe=t;const e=$('#sinkron');if(e)e.textContent=t};
+addEventListener('visibilitychange',()=>document.hidden&&tm&&kirim());
+(async()=>{try{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await u?.id();if(!db||!id)return;
+ const d=db.doc('data/users/'+id+'/progres');
+ d.onSnapshot(s=>{if(s.metadata?.fromCache)return;const j=s.exists?s.data().j:'';if(j==terakhir&&cloud)return;let r={};try{r=JSON.parse(j||'{}')}catch{}
+  const lama=JSON.stringify(S);gabung(S,r);const baru=JSON.stringify(S);try{localStorage.setItem(KEY,baru)}catch{}
+  const awal=!cloud;cloud=d;if(baru!=j&&(awal||lama!=baru))kirim();else status('Tersimpan di akun Claude Anda');
+  if(lama!=baru&&!ses&&/^#?(beranda|bab|latihan)?$/.test(location.hash))rute(true)},()=>status('Belum tersambung ke akun; aman di perangkat ini'))}catch{}})();
+
+/* ---------- jadwal ulang ---------- */
+const JEDA=[0,1,3,7,16,35,90],hari=(d=new Date)=>Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
+const jatuh=()=>KARTU.filter(k=>S.c[k[0]]&&S.c[k[0]][1]<=hari());
+const nilai=(id,g)=>{const o=S.c[id]||[0,0,0,0],b=g==2?Math.min(6,o[0]+1):g==1?Math.max(1,o[0]):0;S.c[id]=[b,hari()+(g?g==1?1:JEDA[b]:0),o[2]+(g?0:1),Date.now()];simpan()};
+const kartuBaru=(pool,n)=>{const b=pool.filter(k=>!S.c[k[0]]),dibaca=b.filter(k=>S.r[k[1]]?.[0]);return(dibaca.length?dibaca:b).slice(0,n)};
+const berikut=()=>BAB.find(b=>!S.r[b.id]?.[0]);
+
+/* ---------- soal ---------- */
+const buatSoal=()=>{const L=SOAL.map(s=>({...s,jenis:'v'}));for(const k of KLAS){if(!k.kuis)continue;
+ const daftar=k.tipe.map(t=>`${t[0]}: ${t[1]}`).join('. ')+'. '+k.cat;
+ k.tipe.forEach((t,i)=>{const lain=k.tipe.filter((_,j)=>j!=i);
+  if(k.tipe.length>2)L.push({id:`k-${k.id}-${i}a`,bab:k.bab[0],k:1,q:`${k.nama}, ${k.topik.toLowerCase()}. Termasuk tipe apa: ${t[1]}?`,a:[t[0],...lain.map(x=>x[0])],e:daftar});
+  L.push({id:`k-${k.id}-${i}b`,bab:k.bab[0],k:1,q:`Apa ciri ${k.nama} ${/^\w{1,4}$/.test(t[0])?'tipe ':''}${t[0]}?`,a:[t[1],...lain.map(x=>x[1])],e:daftar})});
+ L.push({id:`k-${k.id}-n`,bab:k.bab[0],k:1,q:`Klasifikasi mana yang dipakai untuk: ${k.topik}?`,a:[k.nama,...KLAS.filter(x=>x.id!=k.id&&x.topik!=k.topik&&!(x.reg==k.reg&&x.topik.split(' ')[1]==k.topik.split(' ')[1]&&x.bab[0]==k.bab[0])).map(x=>x.nama)],e:daftar})}return L};
+let BANK=[];
+const LINGKUP=[['semua','Semua'],['A1','Apley umum'],['A2','Apley regional'],['A3','Apley trauma'],['S','Salter'],['T','Tambahan'],['N','Anatomi'],['k','Klasifikasi'],['v','Kasus dan konsep']];
+let lingkup='semua';
+const saring=(l=lingkup)=>BANK.filter(s=>l=='semua'||(l=='k'?s.k:l=='v'?s.jenis:l.length==3?s.bab==l:bagian(byId[s.bab])==l));
+const saringK=(l=lingkup)=>KARTU.filter(k=>/^(semua|k|v)$/.test(l)||(l.length==3?k[1]==l:bagian(byId[k[1]])==l));
+const salah=(L=BANK)=>L.filter(s=>S.q[s.id]&&!S.q[s.id][2]);
+const pilihSoal=(L,n)=>{const p=s=>S.q[s.id]?S.q[s.id][2]?2:0:1,v=kocok(L.filter(s=>s.jenis)).sort((a,b)=>p(a)-p(b)),k=kocok(L.filter(s=>!s.jenis)).sort((a,b)=>p(a)-p(b)),h=Math.min(v.length,Math.max(n>>1,n-k.length));return kocok([...v.slice(0,h),...k.slice(0,n-h)]).map(s=>s.id)};
+const mulaiSoal=(ids,jenis)=>{if(!ids.length)return;ses={t:'q',jenis,ids,i:0,jw:[],ord:ids.map(id=>{const n=BANKi[id].a.length;return kocok([0,...kocok([...Array(n-1)].map((_,i)=>i+1)).slice(0,3)])}),akhir:jenis=='simulasi'?Date.now()+9e5:0,asal:location.hash};location.hash=='#sesi'?rute():location.hash='sesi'};
+const mulaiKartu=L=>{if(!L.length)return;ses={t:'c',ids:L.map(k=>k[0]),i:0,buka:0,ok:0,n:L.length,asal:location.hash};location.hash=='#sesi'?rute():location.hash='sesi'};
+let BANKi={},KARTUi={};
+
+/* ---------- tampilan ---------- */
+const liBab=b=>`<a class="li ${b.buku}" href="#${b.id.toLowerCase()}"><span class="no">${b.no}</span><span><b>${esc(b.judul)}</b><span class="sm mut">${BUKU[b.buku]}, ${esc(b.sumber.replace(/^Chapter \d+, /,''))}</span></span>${S.r[b.id]?.[0]?'<span class="done">Selesai</span>':''}</a>`;
+const film=()=>{
+ // rangka tampak depan; sisi kanan dicerminkan
+ let r='',v='';for(let i=0;i<8;i++){const y=106+i*11.5,w=[24,33,39,43,45,45,42,36][i];r+=`<path d="M180 ${y}c${-w*.6} -9 ${-w} 2 ${-w} ${15+i}c0 9 ${w*.35} 12 ${w*(i<6?.86:.5)} ${i<6?9-i*.3:14}"/>`}
+ for(let i=0;i<7;i++)v+=`<rect x="${175-i*.3}" y="${72+i*4.6}" width="${10+i*.6}" height="3.4" rx="1.4"/>`;
+ for(let i=0;i<17;i++)v+=`<rect x="${174.5-i*.32}" y="${105+i*8.2}" width="${11+i*.64}" height="6.4" rx="2"/>`;
+ let tg='';[[-13,24],[-7,31],[0,33],[6,30]].forEach(([x,l])=>tg+=`<path stroke-width="4" d="M83 304l${x*.55} ${l*.42}"/><path stroke-width="3.2" d="M${83+x*.62} ${304+l*.5}l${x*.4} ${l*.42}"/>`);tg+='<path stroke-width="4" d="M89 299l10 12M101 314l3 9"/>';
+ let jr='';for(let i=0;i<5;i++)jr+=`<path stroke-width="${i?3.4:5}" d="M${156-i*4.2} 517l${-3-i*2.4} ${17-i*1.6}"/>`;
+ const sisi=`<g fill="none" stroke="#dfe8eb" stroke-linecap="round"><g stroke-width="3.6" opacity=".55">${r}</g>
+ <path stroke-width="5" opacity=".9" d="M176 104c-14 1-28-8-44-3"/><path d="M130 104l25 8-9 41c-9-8-15-24-16-49z" fill="#dfe8eb" fill-opacity=".28" stroke-width="2" opacity=".7"/>
+ <circle cx="125" cy="112" r="7.5" fill="#dfe8eb" stroke="none"/><path stroke-width="8.5" d="M122 118L109 194"/><path stroke-width="11" d="M112 197l-9-1"/>
+ <path stroke-width="5" d="M103 206L87 283"/><path stroke-width="5" d="M112 206L95 284"/><g stroke-width="5">${'<path d="M84 291h1M90 290h1M95 292h1M85 297h1M91 297h1"/>'}</g>${tg}
+ <path d="M172 247c-16-15-39-13-43 3-2 17 9 27 18 35l12 12c-1-14 4-19 13-20z" fill="#dfe8eb" fill-opacity=".45" stroke-width="2.4"/><path stroke-width="6" opacity=".85" d="M158 294c3 8 10 7 19 0"/><path stroke-width="5" opacity=".7" d="M157 300c1 10 2 14 6 16l12-17"/>
+ <circle cx="146" cy="285" r="8.5" fill="#dfe8eb" stroke="none"/><path stroke-width="8" d="M143 288l-14 9"/><path stroke-width="10.5" d="M128 299L147 394"/><path stroke-width="15" d="M143 399h11"/>
+ <circle cx="149" cy="396" r="6.5" fill="#fff" fill-opacity=".8" stroke="none"/><path stroke-width="13" d="M145 412h10"/><path stroke-width="8.5" d="M151 416L156 498"/><path stroke-width="4.5" d="M141 418L145 502"/><path stroke-width="10" d="M150 507h7"/>${jr}</g>`;
+ const L=[['Bahu',118,110,14,92],['Siku',106,199,14,186],['Pergelangan',89,291,4,248],['Lutut',148,400,14,428],['Panggul',146,286,14,364]].map(x=>[...x,0]).concat([['Leher',184,86,346,70],['Punggung',185,200,346,166],['Pelvis',222,262,346,236],['Tangan',278,318,346,364],['Kaki',212,520,346,478]].map(x=>[...x,1]));
+ return `<svg viewBox="0 0 360 560" role="group" aria-label="Pilih daerah tubuh"><defs><radialGradient id="cahaya" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#26343b"/><stop offset="1" stop-color="#0a0e11"/></radialGradient></defs><rect width="360" height="560" fill="url(#cahaya)"/>
+ <g fill="#dfe8eb"><path d="M180 14c-21 0-29 15-27 31 1 8 5 11 6 17 1 9 10 13 21 13s20-4 21-13c1-6 5-9 6-17 2-16-6-31-27-31z" fill-opacity=".5" stroke="#dfe8eb" stroke-width="2.5"/><g fill="#0a0e11" fill-opacity=".75"><ellipse cx="170" cy="45" rx="6.5" ry="6"/><ellipse cx="190" cy="45" rx="6.5" ry="6"/><path d="M180 50l-4 9h8z"/><path d="M170 65h20v1.6h-20z"/></g><g opacity=".85">${v}</g><path d="M170 245h20l-6 26-4 8-4-8z" opacity=".75"/></g>
+ ${sisi}<g transform="matrix(-1 0 0 1 360 0)">${sisi}</g>
+ ${L.map(([n,x,y,tx,ty,k])=>{const c=idsR(REG.find(r=>r[0]==n)).length;return`<a href="#daerah-${n.toLowerCase()}" aria-label="${n}, ${c} bab"><rect x="${k?258:0}" y="${ty-24}" width="102" height="50" fill="transparent"/><path class="g" d="M${x} ${y}L${k?tx-(n.length*8+6):tx+n.length*8+4} ${ty-4}"/><circle cx="${x}" cy="${y}" r="5.5"/><text x="${tx}" y="${ty}" text-anchor="${k?'end':'start'}">${n}</text><text class="n" x="${tx}" y="${ty+17}" text-anchor="${k?'end':'start'}">${c} bab</text></a>`}).join('')}</svg>`};
+const V={
+ beranda(){const j=jatuh().length,b=berikut(),nb=BAB.filter(x=>S.r[x.id]?.[0]).length,kuasa=Object.values(S.c).filter(x=>x[0]>=4).length;
+  const s=Object.values(S.q),ok=s.reduce((a,x)=>a+x[0],0),tot=s.reduce((a,x)=>a+x[0]+x[1],0);
+  return `<div class="home"><div class="kini"><h1>Belajar hari ini</h1>
+  <div><span class="big">${j||kartuBaru(KARTU,15).length}</span> <b>${j?'kartu perlu diulang':'kartu baru siap dipelajari'}</b></div><div class="row"><button class="btn p" data-do="harian">Mulai kartu hari ini</button><button class="btn" data-do="kilat">10 soal kilat</button></div></div><div class="film">${film()}</div><div class="kini">
+  ${b?`<div><p class="grp" style="margin-top:12px">Bab berikutnya</p>${liBab(b)}</div>`:'<p>Semua bab sudah dibaca. Lanjutkan dengan simulasi.</p>'}
+  <div style="display:grid;gap:12px">${Object.entries(BUKU).map(([k,n])=>{const t=BAB.filter(x=>x.buku==k).length;if(!t)return'';const d=BAB.filter(x=>x.buku==k&&S.r[x.id]?.[0]).length;return`<div><div class="row" style="justify-content:space-between"><b>${n}</b><span class="sm mut">${d} dari ${t} bab</span></div><div class="bar" style="--c:var(--${k})"><i style="width:${d/t*100}%"></i></div></div>`}).join('')}</div>
+  <p class="sm mut">${kuasa} kartu sudah kuat${tot?`. Ketepatan soal ${Math.round(ok/tot*100)}% dari ${tot} jawaban`:''}. <span id="sinkron">${simpanKe}</span>.</p>
+  <p class="sm mut">Ringkasan pribadi dari Apley & Solomon ed. 10 (2018) dan Salter ed. 3 (1999). Bukan pengganti buku atau protokol RS. Untuk penanganan awal trauma di IGD, pegangannya ATLS 11.</p><a class="btn" href="#aplikasi">Pasang, perbarui, dan cadangkan</a></div></div>`},
+ anatomi(){const L=BAB.filter(b=>b.buku=='N'),W=Object.entries(WG).filter(([k,w])=>w.judul);
+  return `<h1>Anatomi</h1>${L.length?`<p class="mut">Pilih daerah, atau langsung buka gambar interaktifnya.</p>${W.length?`<h2 class="grp">Gambar interaktif</h2>${W.map(([k,w])=>`<a class="li N" href="#g-${k}"><span class="no">${byId[w.bab]?.no||''}</span><b>${esc(w.judul)}</b></a>`).join('')}`:''}<h2 class="grp">Per daerah</h2>${L.map(liBab).join('')}`:'<p>Bab anatomi per daerah belum tersedia di versi ini. Bahu menjadi yang pertama.</p>'}<h2 class="grp">Anatomi untuk operasi</h2>${['T03','T02'].filter(i=>byId[i]).map(i=>liBab(byId[i])).join('')}`},
+ gambar(k){return `<h1>${esc(WG[k].judul)}</h1><div class="wg" data-widget="${k}"></div>${byId[WG[k].bab]?liBab(byId[WG[k].bab]):''}`},
+ aplikasi(){const pwa=!!window.PAKET,ios=/iPhone|iPad/.test(navigator.userAgent),pas=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  return `<h1>Aplikasi</h1><p class="mut" id="versi">${pwa?`Versi ${PAKET.versi}. <span id="luring">Memeriksa penyimpanan…</span>`:'Ini versi Claude, yang memerlukan internet.'}</p>
+  ${pwa?`<h2>Pasang di HP</h2>${pas?'<p>Sudah terpasang.</p>':ios?'<p>Buka alamat ini di Safari. Ketuk tombol Bagikan, lalu pilih Tambahkan ke Layar Utama.</p>':`<p>Di Chrome, ketuk tombol ini. Bila tidak ada jawaban, buka menu tiga titik lalu pilih Instal aplikasi.</p><button class="btn p" data-do="pasang">Pasang SiapOrto</button>`}
+  <h2 style="margin-top:28px">Pembaruan</h2><p>Aplikasi memeriksa isi baru setiap dibuka saat ada internet. Riwayat belajar tidak ikut terhapus.</p><button class="btn" data-do="periksa">Periksa sekarang</button> <span id="hasilperiksa" class="mut" aria-live="polite"></span>`:''}
+  <h2 style="margin-top:28px">Pindahkan riwayat belajar</h2><p>Buat kode di HP lama, kirim ke diri sendiri, lalu tempel di HP lain. Riwayat digabung, bukan ditimpa.</p>
+  <label for="kode">Kode riwayat</label><textarea class="kode" id="kode" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn" data-do="ekspor">Buat dan salin kode</button><button class="btn" data-do="impor">Gabungkan kode ini</button></div><p id="kodestatus" aria-live="polite" style="margin-top:10px"></p>`},
+ bab(){return `<h1>Bab</h1><p class="mut">Tiap bab berisi inti, tabel, jebakan, dan pearl ujian.</p>${Object.entries(SEK).map(([k,n])=>`<h2 class="grp" id="bg${k}">${n}</h2>${BAB.filter(b=>bagian(b)==k).map(liBab).join('')}`).join('')}`},
+ daerah(n){const r=REG.find(r=>r[0].toLowerCase()==n);if(!r)return V.bab();const ids=idsR(r),k=KLAS.filter(k=>k.bab.some(b=>ids.includes(b))&&(n!='pelvis'||/pelvis/i.test(k.topik)||k.id=='tile'||k.id=='yb'));
+  return `<h1>${r[0]}</h1><p class="mut">Mulai dari bab regional, lalu cederanya.</p>${ids.map(i=>liBab(byId[i])).join('')}${k.length?`<h2 style="margin-top:28px">Klasifikasi terkait</h2>${k.map(kartuKlas).join('')}`:''}`},
+ isiBab(id,sek){const b=byId[id],i=BAB.indexOf(b),nk=KARTU.filter(k=>k[1]==id).length,ns=BANK.filter(s=>s.bab==id).length,kl=KLAS.filter(k=>k.bab.includes(id));
+  const nm={'Algoritma / Alur Kerja':'Alur','Prosedur / Langkah Kerja':'Prosedur','Pitfalls':'Jebakan','Pearl Ujian':'Pearl ujian','Konteks Lokal':'Indonesia','Inti Bab':'Inti','Catatan Antar-buku':'Beda buku','Sumber luar buku':'Sumber'};
+  return `<p class="tag${b.buku}" style="margin:0 0 4px">${BUKU[b.buku]} bab ${b.no}</p><h1>${esc(b.judul)}</h1><p class="src" style="margin-top:8px">${esc(b.sumber[0].toUpperCase()+b.sumber.slice(1))}. ${b.relevansi?'Di praktik: '+b.relevansi+'.':''}</p>
+  <div class="lompat"><div class="chips" style="padding-top:0">${b.sec.map((s,j)=>`<button data-ke="s${j}">${nm[s[0]]||s[0]}</button>`).join('')}${kl.length?'<button data-ke="skl">Klasifikasi</button>':''}</div></div>
+  <div class="isi">${b.sec.map((s,j)=>`<section id="s${j}"><h2>${nm[s[0]]||s[0]}</h2>${s[1]}</section>`).join('')}</div>${kl.length?`<section id="skl"><h2>Klasifikasi di bab ini</h2>${kl.map(kartuKlas).join('')}</section>`:''}
+  <div class="akhir"><button class="btn ${S.r[id]?.[0]?'':'p'}" data-do="baca" data-id="${id}">${S.r[id]?.[0]?'Selesai dibaca (ketuk untuk batal)':'Tandai selesai dibaca'}</button><button class="btn" data-do="kartubab" data-id="${id}">Hafalkan ${nk} kartu bab ini</button>${ns?`<button class="btn" data-do="soalbab" data-id="${id}">Kerjakan ${ns} soal bab ini</button>`:''}
+  <div class="row" style="justify-content:space-between">${BAB[i-1]?`<a class="btn" style="width:auto" href="#${BAB[i-1].id.toLowerCase()}">Bab sebelumnya</a>`:'<span></span>'}${BAB[i+1]?`<a class="btn" style="width:auto" href="#${BAB[i+1].id.toLowerCase()}">Bab berikutnya</a>`:''}</div></div>`},
+ klasifikasi(){const R=['Semua',...new Set(KLAS.map(k=>k.reg))],L=KLAS.filter(k=>fReg=='Semua'||k.reg==fReg);return `<h1>Klasifikasi</h1><p class="mut">${KLAS.length} klasifikasi dan skor. Ketuk untuk membuka tipenya.</p><div class="chips">${R.map(r=>`<button data-reg="${r}" aria-pressed="${r==fReg}">${r}</button>`).join('')}</div>${L.map(kartuKlas).join('')}`},
+ latihan(){const j=jatuh().length,L=saring(),K=saringK(),sl=salah(L).length,s=Object.values(S.q),ok=s.reduce((a,x)=>a+x[0],0),tot=s.reduce((a,x)=>a+x[0]+x[1],0);
+  const lemah={};for(const x of salah())lemah[x.bab]=(lemah[x.bab]||0)+2;for(const k of KARTU)if(S.c[k[0]]?.[2]&&S.c[k[0]][0]<3)lemah[k[1]]=(lemah[k[1]]||0)+S.c[k[0]][2];
+  const W=Object.entries(lemah).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return `<h1>Latihan</h1><div class="stat"><div><b>${j}</b>kartu jatuh tempo</div><div><b>${tot?Math.round(ok/tot*100)+'%':'–'}</b>ketepatan soal</div><div><b>${salah().length}</b>soal masih salah</div></div>
+  <h2>Pilih bahan</h2><div class="chips" style="padding-top:10px">${LINGKUP.filter(([k])=>k!='N'||BAB.some(b=>b.buku=='N')).map(([k,n])=>`<button data-lk="${k}" aria-pressed="${k==lingkup}">${n}</button>`).join('')}</div>
+  <h3>Kartu hafalan</h3><div class="modes"><button class="p" data-do="harian"><b>Kartu hari ini</b>${j} diulang, ditambah hingga 15 kartu baru</button><button data-do="bebas"><b>Acak 20 kartu</b>Dari ${K.length} kartu di bahan ini</button></div>
+  <h3>Soal, ${L.length} tersedia</h3><div class="modes"><button data-do="kilat"><b>Kilat</b>10 soal, langsung dibahas</button><button data-do="latih"><b>Latihan</b>20 soal, langsung dibahas</button><button data-do="simulasi"><b>Simulasi</b>30 soal, 15 menit, dinilai di akhir</button><button data-do="ulang" ${sl?'':'disabled'}><b>Ulang yang salah</b>${sl?sl+' soal':'Belum ada soal yang salah'}</button></div>
+  <h3>Kasus panjang</h3><div class="modes"><button data-do="kasus"><b>${KASUS.length} kasus</b>Jawab dalam hati, lalu buka pembahasan</button></div>
+  ${W.length?`<h2>Bab yang perlu diulang</h2>${W.map(([i])=>liBab(byId[i])).join('')}`:''}`},
+ kasus(){return `<h1>Kasus</h1><p class="mut">Jawab dulu dalam hati, baru buka pembahasannya. Semua pasien fiktif.</p>${KASUS.map(k=>`<article class="isi" style="padding:20px 0 6px"><p class="tag${k.buku} sm" style="margin:0">${BUKU[k.buku]}</p><h2 style="margin:2px 0 10px">${esc(k.judul)}</h2>${k.soal}<details><summary>Pembahasan</summary>${k.jawab}</details></article>`).join('')}`},
+ cari(){return `<h1>Cari</h1><p style="margin:14px 0 10px"><input id="q" type="search" autocomplete="off" placeholder="Misalnya: hawkins sign, fraktur terbuka" value="${esc(kata)}" aria-label="Kata yang dicari"></p><div id="hasil">${hasil(kata)}</div>`},
+ sesi(){return !ses?V.latihan():ses.t=='c'?sesiKartu():sesiSoal()}
+};
+let fReg='Semua',kata='';
+const kartuKlas=k=>`<details class="kl" id="k-${k.id}"><summary><h3>${esc(k.nama)}</h3><span class="mut">${esc(k.topik)}</span><span class="tp">${k.tipe.map(t=>`<span>${esc(t[0])}</span>`).join('')}</span></summary><dl>${k.tipe.map(t=>`<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join('')}</dl><div class="ct">${k.cat?`<p>${esc(k.cat)}</p>`:''}${k.sumber?`<p class="sm mut">Di luar Apley dan Salter. <a href="${esc(k.sumber)}" target="_blank" rel="noopener">Buka sumber</a></p>`:''}<div class="row">${k.bab.map(b=>`<a class="btn" href="#${b.toLowerCase()}">${BUKU[b[0]]} bab ${byId[b].no}</a>`).join('')}${k.kuis?`<button class="btn" data-do="soalklas" data-id="${k.id}">Uji saya</button>`:''}</div></div></details>`;
+
+/* ---------- cari ---------- */
+let IDX=[];const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—\-\/’']/g,' ').replace(/\s+/g,' ');
+const SIN={collum:'leher',patah:'fraktur',clubfoot:'ctev',supracondylar:'suprakondiler',shoulder:'bahu',hip:'panggul',knee:'lutut',elbow:'siku',spine:'spin',antibiotic:'antibiotik',scaphoid:'skafoid',dislocation:'dislokasi',fracture:'fraktur',nerve:'saraf',compartment:'kompartemen'};
+const teks=h=>{const d=new DOMParser().parseFromString(h.replace(/<\/(td|th|p|li|h3|tr)>/g,' $&'),'text/html');return d.body.textContent.replace(/\s+/g,' ')};
+const buatIdx=()=>{for(const k of KLAS)IDX.push({j:k.nama,s:'Klasifikasi',h:'#k-'+k.id,t:k.topik+'. '+k.tipe.map(t=>t.join(': ')).join('. ')+'. '+k.cat,w:3});
+ for(const b of BAB)b.sec.forEach((s,i)=>{const m=s[1].split(/(?=<h3>)/);m.forEach(x=>{const h=/^<h3>(.*?)<\/h3>/.exec(x);IDX.push({j:b.judul,s:`${BUKU[b.buku]} ${b.no}, ${h?teks(h[1]):s[0]}`,h:`#${b.id.toLowerCase()}`,sek:i,t:teks(x),w:s[0]=='Pearl Ujian'?1.5:1})})});IDX.forEach(x=>{x.n=nrm(x.j+' '+x.s+' '+x.t)})};
+const hasil=q=>{const T=nrm(q).trim().split(' ').filter(x=>x.length>1);if(!T.length)return '<p class="mut">Ketik istilah, eponim, atau nama tes. Pencarian mencakup semua bab dan klasifikasi.</p>';if(!IDX.length)buatIdx();
+ const ada=(n,t)=>n.includes(t)||SIN[t]&&n.includes(SIN[t]);let R=IDX.filter(x=>T.every(t=>ada(x.n,t))).map(x=>{const jd=nrm(x.j+' '+x.s);return{x,p:x.w+T.filter(t=>ada(jd,t)).length*3+(x.n.includes(T.join(' '))?4:0)}}).sort((a,b)=>b.p-a.p);
+ if(!R.length)return `<p>Tidak ada bagian yang memuat semua kata itu. Coba kata yang lebih sedikit.</p>`;
+ return `<p class="mut sm">${R.length} bagian ditemukan${R.length>40?', 40 teratas ditampilkan':''}</p>`+R.slice(0,40).map(({x})=>{const n=nrm(x.t),t=T.find(t=>n.includes(t))||SIN[T[0]]||T[0];let p=x.t.toLowerCase().indexOf(t);if(p<0)p=0;const a=Math.max(0,p-60),pot=x.t.slice(a,p+130);let e=esc(pot);for(const w of T)e=e.replace(new RegExp('('+w.replace(/[^\p{L}\p{N}]/gu,'\\$&')+')(?![^&]*;)','gi'),'<mark>$1</mark>');return`<a class="hs" href="${x.h}" ${x.sek!=null?`data-sek="${x.sek}" data-cari="${esc(t)}"`:''}><b>${esc(x.j)}</b> <span class="sm mut">${esc(x.s)}</span><br><span class="sm">${a?'…':''}${e}${a+pot.length<x.t.length?'…':''}</span></a>`}).join('')};
+
+/* ---------- sesi ---------- */
+const kepala=(a,b)=>`<div class="row" style="justify-content:space-between"><span class="mut">${a}</span><button class="btn" data-do="keluar">Berhenti</button></div><div class="bar" style="margin-top:10px"><i style="width:${b}%"></i></div>`;
+const sesiKartu=()=>{const s=ses;if(s.i>=s.ids.length)return `<div class="ses"><h1>Sesi selesai</h1><p style="margin-top:14px">${s.ok} dari ${s.n} kartu diingat pada percobaan pertama. Jadwal ulangnya sudah diatur.</p><div class="row"><button class="btn p" data-do="harian">Lanjut kartu lain</button><button class="btn" data-do="kilat">10 soal kilat</button><button class="btn" data-do="keluar">Selesai</button></div></div>`;
+ const k=KARTUi[s.ids[s.i]],b=byId[k[1]],o=S.c[k[0]]||[0];const nx=Math.min(6,o[0]+1);
+ return `<div class="ses">${kepala(`${s.i+1} dari ${s.ids.length}`,s.i/s.ids.length*100)}<p class="tag${b.buku} sm" style="margin:16px 0 0">${BUKU[b.buku]} bab ${b.no}, ${esc(b.judul)}</p><div class="kartu" aria-live="polite"><div>${s.buka?k[2]:k[2].replace(/<strong>.*?<\/strong>/g,'<span class="kosong" role="img" aria-label="isian kosong"></span>')}</div></div>
+ ${s.buka?`<div class="nilai"><button data-n="0">Lupa<small>ulang nanti</small></button><button data-n="1">Ragu<small>besok</small></button><button data-n="2">Ingat<small>${JEDA[nx]} hari lagi</small></button></div><p class="sm mut" style="margin-top:14px"><a href="#${b.id.toLowerCase()}">Baca babnya</a></p>`:`<button class="btn p" style="width:100%" data-do="buka">Lihat jawaban</button>`}</div>`};
+const jam=()=>{const d=Math.max(0,Math.ceil((ses.akhir-Date.now())/1e3));return`${d/60|0}.${String(d%60).padStart(2,'0')}`};
+const sesiSoal=()=>{const s=ses,sim=s.jenis=='simulasi';if(s.i>=s.ids.length||s.tutup){const b=s.jw.filter((x,i)=>x===0).length,n=s.ids.length;
+  return `<div class="ses"><h1>${b} benar dari ${n}</h1><p style="margin-top:12px">${b/n>=.8?'Kuat. Naikkan ke bahan lain atau simulasi.':b/n>=.6?'Cukup. Baca ulang bab dari soal yang salah di bawah.':'Kembali ke babnya dulu, lalu ulangi soal yang salah.'}</p><div class="row"><button class="btn p" data-do="ulang" ${salah().length?'':'disabled'}>Ulang yang salah</button><button class="btn" data-do="keluar">Selesai</button></div>
+  ${s.ids.map((id,i)=>[BANKi[id],s.jw[i]]).filter(x=>x[1]!==0).map(([q,j])=>`<div style="padding:18px 0;border-bottom:1px solid var(--line)"><b>${esc(q.q)}</b><p style="margin:8px 0 4px">${j==null?'Tidak dijawab.':'Jawaban Anda: '+esc(q.a[j])+'.'} Benar: <b>${esc(q.a[0])}</b>.</p><p class="sm">${esc(q.e)}</p><a class="sm" href="#${q.bab.toLowerCase()}">${BUKU[q.bab[0]]} bab ${byId[q.bab].no}</a></div>`).join('')}</div>`}
+ const q=BANKi[s.ids[s.i]],j=s.jw[s.i],sdh=j!=null&&!sim;
+ return `<div class="ses">${kepala(`${s.i+1} dari ${s.ids.length}${sim?`, sisa <span id="jam">${jam()}</span>`:''}`,s.i/s.ids.length*100)}<p class="soal">${esc(q.q)}</p><div class="ops">${s.ord[s.i].map((o,n)=>`<button data-j="${o}" ${sdh?'disabled':''} class="${sdh?o==0?'b':o==j?'x':'':o===j?'pil':''}">${esc(q.a[o])}${sdh&&o==0?' <span class="sm">(benar)</span>':sdh&&o==j?' <span class="sm">(jawaban Anda)</span>':''}</button>`).join('')}</div>
+ ${sdh?`<div class="bhs" aria-live="polite"><b>${j===0?'Benar.':'Belum tepat.'}</b> ${esc(q.e)} <a href="#${q.bab.toLowerCase()}">${BUKU[q.bab[0]]} bab ${byId[q.bab].no}</a></div><button class="btn p" style="width:100%" data-do="maju">Lanjut</button>`:sim?`<div class="row"><button class="btn" data-do="mundur" ${s.i?'':'disabled'}>Sebelumnya</button><button class="btn p" style="flex:1" data-do="maju">${s.i==s.ids.length-1?'Selesai dan nilai':j==null?'Lewati':'Lanjut'}</button></div>`:''}</div>`};
+const catat=(id,ok)=>{const o=S.q[id]||[0,0,0,0];S.q[id]=[o[0]+(ok?1:0),o[1]+(ok?0:1),ok?1:0,Date.now()];simpan()};
+const nilaiSim=()=>{if(ses.tutup)return;ses.tutup=1;ses.ids.forEach((id,i)=>ses.jw[i]!=null&&catat(id,ses.jw[i]===0))};
+
+/* ---------- rute ---------- */
+let WG={},WD={};
+const rapikan=()=>{for(const a of $$('.isi a[href^=http]')){a.target='_blank';a.rel='noopener'}
+ for(const e of $$('[data-widget]')){const k=e.dataset.widget;e.classList.add('wg');try{WG[k]?.pasang(e,WD[k],{esc,kocok,catat:(id,ok)=>BANKi[id]&&catat(id,ok)})}catch(x){console.error(x);e.textContent='Gambar interaktif gagal dimuat.'}}
+ if(location.hash=='#aplikasi'&&window.PAKET)caches.has('siaporto-'+PAKET.versi).then(a=>{const l=$('#luring');if(l)l.textContent=a?'Siap dibuka tanpa internet.':'Masih mengunduh untuk pemakaian tanpa internet.'});
+ for(const sec of $$('.isi section')){ // subbagian h3 jadi lipatan
+   const hs=$$(':scope>h3',sec);hs.forEach((h,i)=>{const d=document.createElement('details'),m=document.createElement('summary');m.innerHTML=h.innerHTML;d.append(m);let n=h.nextSibling;while(n&&n.nodeName!='H3'){const x=n.nextSibling;d.append(n);n=x}h.replaceWith(d);if(!i)d.open=true})}
+ for(const t of $$('.isi table')){const h=$$('thead th',t).map(x=>x.textContent);if(h.length>2)for(const r of $$('tbody tr',t))[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.l=h[i]})}
+ for(const f of $$('.isi figure')){f.tabIndex=0;f.setAttribute('role','button');const c=$('figcaption',f);c.removeAttribute('aria-hidden');c.textContent='Ketuk untuk memperbesar';alur($('img',f))}};
+const PAK={},alur=async i=>{const n=i.dataset.alur,k=n[0];try{const m=await(PAK[k]??=ambil('alur-'+k).then(L=>new Map(L)));i.src=URL.createObjectURL(new Blob([m.get(n)],{type:'image/svg+xml'}))}catch{delete PAK[k];i.alt='Diagram gagal dimuat. Buka ulang bab ini.'}};
+let lompatKe=null;
+const rute=(diam)=>{clearInterval(timer);const h=location.hash.slice(1)||'beranda';let m,html,akt=h;
+ if(m=/^([astn])(\d\d)$/.exec(h)){const id=h.toUpperCase();if(byId[id]){html=V.isiBab(id);akt=id[0]=='N'?'anatomi':'bab'}}
+ else if(m=/^k-([\w-]+)$/.exec(h)){fReg='Semua';html=V.klasifikasi();akt='klasifikasi'}
+ else if(m=/^daerah-(\w+)$/.exec(h)){html=V.daerah(m[1]);akt='beranda'}
+ else if((m=/^g-(\w+)$/.exec(h))&&WG[m[1]]){html=V.gambar(m[1]);akt='anatomi'}
+ else if(V[h]&&!['isiBab','daerah','gambar'].includes(h))html=V[h]();
+ if(!html){html=V.beranda();akt='beranda'}if(akt=='sesi'||akt=='kasus')akt='latihan';if(akt=='aplikasi')akt='beranda';
+ app.innerHTML=html;for(const a of $$('nav.tab a'))a.hash=='#'+akt?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');rapikan();
+ if(!diam){scrollTo(0,0);if(h.startsWith('k-')){const e=document.getElementById(h);if(e){e.open=true;e.scrollIntoView({block:'start'})}}
+  if(lompatKe){const e=document.getElementById('s'+lompatKe[0]);if(e){const w=lompatKe[1],n=$$('details,p,li,td',e).filter(x=>nrm(x.textContent).includes(w)).at(-1);let p=n?.closest('details');if(p)p.open=true;(n||e).scrollIntoView({block:'center'})}lompatKe=null}
+  if(h=='cari')$('#q').focus()}
+ if(h=='sesi'&&ses?.akhir&&!ses.tutup&&ses.i<ses.ids.length)timer=setInterval(()=>{if(Date.now()>=ses.akhir){nilaiSim();rute()}else{const e=$('#jam');if(e)e.textContent=jam()}},1000)};
+addEventListener('hashchange',()=>BAB.length&&rute());
+let pasangan=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pasangan=e});
+const aksi={harian(){const j=kocok(jatuh()),K=saringK();mulaiKartu([...j.slice(0,60),...kartuBaru(K,15)])},bebas(){mulaiKartu(kocok(saringK()).slice(0,20))},
+ kilat(){mulaiSoal(pilihSoal(saring(),10),'kilat')},latih(){mulaiSoal(pilihSoal(saring(),20),'latihan')},simulasi(){mulaiSoal(pilihSoal(saring(),30),'simulasi')},ulang(){const L=salah(saring()),A=L.length?L:salah();mulaiSoal(kocok(A).slice(0,20).map(s=>s.id),'ulang')},
+ baca(e){const i=e.dataset.id;S.r[i]=[S.r[i]?.[0]?0:1,Date.now()];simpan();const y=scrollY;rute(true);scrollTo(0,y)},kartubab(e){mulaiKartu(saringK(e.dataset.id))},soalbab(e){mulaiSoal(kocok(saring(e.dataset.id)).sort((a,b)=>(b.jenis?1:0)-(a.jenis?1:0)).map(s=>s.id),'bab')},
+ soalklas(e){mulaiSoal(kocok(BANK.filter(s=>s.id.startsWith('k-'+e.dataset.id+'-')&&/^k-.*-(\d+[ab]|n)$/.test(s.id)&&s.id.replace(/-(\d+[ab]|n)$/,'')=='k-'+e.dataset.id)).slice(0,10).map(s=>s.id),'klas')},
+ buka(){ses.buka=1;rute()},maju(){if(ses.jenis=='simulasi'&&ses.i==ses.ids.length-1)nilaiSim();ses.i++;rute()},mundur(){ses.i--;rute()},kasus(){location.hash='kasus'},
+ async pasang(){if(!pasangan)return;pasangan.prompt();await pasangan.userChoice;pasangan=null;rute(true)},
+ async periksa(){const t=$('#hasilperiksa');t.textContent='Memeriksa…';try{const g=await navigator.serviceWorker.getRegistration();await g.update();t.textContent=g.installing?'Versi baru sedang diunduh.':g.waiting?'Versi baru siap dipakai.':'Sudah versi terbaru.'}catch{t.textContent='Belum bisa memeriksa. Sambungkan internet, lalu coba lagi.'}},
+ async ekspor(){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(S)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let t='';for(const x of b)t+=String.fromCharCode(x);const k=$('#kode');k.value='SO1.'+btoa(t);k.select();try{await navigator.clipboard.writeText(k.value);$('#kodestatus').textContent='Kode sudah disalin.'}catch{$('#kodestatus').textContent='Kode siap. Salin teks di kotak itu.'}},
+ async impor(){const e=$('#kodestatus');try{const v=$('#kode').value.replace(/\s/g,'');if(!v.startsWith('SO1.'))throw 0;const j=JSON.parse(await buka(Uint8Array.from(atob(v.slice(4)),c=>c.charCodeAt(0))));const D={c:{},q:{},r:{}};for(const k in D)for(const i in j[k]||{})if(Array.isArray(j[k][i])&&j[k][i].every(Number.isFinite)&&/^[\w-]+$/.test(i))D[k][i]=j[k][i];gabung(S,D);simpan();e.textContent=`Riwayat digabung. ${Object.keys(S.c).length} kartu dan ${Object.keys(S.q).length} soal tercatat.`}catch{e.textContent='Kode tidak terbaca. Pastikan seluruh kode tersalin.'}},
+ keluar(){const a=ses?.asal;ses=null;location.hash=a&&a!='#sesi'?a:'latihan';if(location.hash==a)rute()}};
+app.addEventListener('click',e=>{const t=e.target.closest('[data-do],[data-ke],[data-reg],[data-lk],[data-n],[data-j],[data-sek],figure');if(!t)return;const d=t.dataset;
+ if(d.do)aksi[d.do](t);else if(d.ke){const x=document.getElementById(d.ke);x.scrollIntoView({block:'start'})}
+ else if(d.reg){fReg=d.reg;const x=$('.chips').scrollLeft;rute(true);$('.chips').scrollLeft=x}else if(d.lk){lingkup=d.lk;const x=$('.chips').scrollLeft;rute(true);$('.chips').scrollLeft=x}
+ else if(d.n){const id=ses.ids[ses.i],g=+d.n,ulang=ses.ids.indexOf(id)<ses.i;nilai(id,g);if(g==2&&!ulang)ses.ok++;if(!g)ses.ids.push(id);ses.i++;ses.buka=0;rute()}
+ else if(d.j){const j=+d.j;ses.jw[ses.i]=j;if(ses.jenis!='simulasi')catat(ses.ids[ses.i],j===0);rute(true)}
+ else if(d.sek)lompatKe=[d.sek,d.cari];else if(t.nodeName=='FIGURE')besar($('img',t))});
+app.addEventListener('input',e=>{if(e.target.id=='q'){kata=e.target.value;$('#hasil').innerHTML=hasil(kata)}});
+addEventListener('keydown',e=>{if(e.target.matches('input')||$('#zoom').open)return;if(e.target.nodeName=='FIGURE'&&e.key=='Enter')return besar($('img',e.target));if(location.hash!='#sesi'||!ses||e.ctrlKey||e.metaKey)return;const n=+e.key;
+ if(ses.t=='c'){if(e.key==' '&&!ses.buka){e.preventDefault();aksi.buka()}else if(ses.buka&&n>=1&&n<=3)$(`[data-n="${n-1}"]`)?.click()}else if(n>=1&&n<=4)$$('[data-j]')[n-1]?.click();else if(e.key=='Enter'&&e.target.nodeName!='BUTTON')$('[data-do=maju]')?.click()});
+const Z=$('#zoom'),zi=$('.zs img');let zs=1;const skala=()=>{zi.style.width=zi.dataset.w*zs+'px'};
+const besar=i=>{zi.src=i.src;zi.dataset.w=i.getAttribute('width');zs=Math.max(.62,Math.min(1,innerWidth*.95/zi.dataset.w));skala();Z.showModal();const s=$('.zs');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=0};
+$('#zx').onclick=()=>Z.close();$('#zg').onclick=()=>{zs=Math.min(2,zs*1.25);skala()};$('#zk').onclick=()=>{zs=Math.max(.15,zs/1.25);skala()};
+
+/* ---------- muat ---------- */
+const buka=b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+let kunci=null;const KK='siaporto-kunci',b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const pakaiKunci=async raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const turunkan=async sandi=>crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub(PAKET.garam),iterations:PAKET.putaran},await crypto.subtle.importKey('raw',new TextEncoder().encode(sandi.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveBits']),256);
+const ambil=async f=>{const r=await fetch(window.PAKET?PAKET.berkas[f]:f+'.json');if(!r.ok)throw r.status;if(!window.PAKET)return r.json();
+ const b=await r.arrayBuffer();return JSON.parse(await buka(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kunci,b.slice(12))))};
+const gerbang=()=>new Promise(ok=>{app.innerHTML='<form class="masuk"><h1>Buka SiapOrto</h1><p style="margin-top:12px">Masukkan sandi sekali saja di perangkat ini. Setelah itu aplikasi langsung terbuka, juga tanpa internet.</p><label for="sandi">Sandi</label><input id="sandi" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="btn p" style="width:100%">Buka</button><p class="gagal" id="gagal" role="alert" style="margin-top:12px"></p></form>';
+ $('form').onsubmit=async e=>{e.preventDefault();const g=$('#gagal'),t=$('form button');t.disabled=true;g.textContent='';try{const raw=await turunkan($('#sandi').value);kunci=await pakaiKunci(raw);await ambil('kasus');try{localStorage.setItem(KK,b64(raw))}catch{}app.innerHTML='<p class="mut" id="muat">Memuat isi…</p>';ok()}catch(x){g.textContent=x?.name=='OperationError'?'Sandi belum cocok. Periksa lagi hurufnya.':'Isi belum bisa diunduh. Periksa sambungan internet.';t.disabled=false}}});
+const kabar=(t,b,f)=>{$('#kabar')?.remove();const e=document.createElement('div');e.id='kabar';e.setAttribute('role','status');e.innerHTML=`<span>${t}</span><button class="btn">${b}</button>`;$('button',e).onclick=f;document.body.append(e)};
+const luring=async()=>{if(!window.PAKET||!navigator.serviceWorker)return;let muatUlang=false;navigator.serviceWorker.addEventListener('controllerchange',()=>muatUlang&&location.reload());
+ const g=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),siap=w=>w&&navigator.serviceWorker.controller&&kabar('Isi baru sudah siap.','Perbarui',()=>{muatUlang=true;w.postMessage('pakai')});
+ siap(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w.addEventListener('statechange',()=>{if(w.state=='installed')siap(w);if(w.state=='activated'&&BAB.length&&location.hash=='#aplikasi')rute(true)})});
+ addEventListener('visibilitychange',()=>document.hidden||g.update().catch(()=>{}));navigator.storage?.persist?.()};
+const mulai=async st=>{try{if(window.PAKET){const k=localStorage.getItem(KK);if(k)kunci=await pakaiKunci(ub(k));else await gerbang()}
+ const F=['bab','kartu','klasifikasi','soal','kasus','widget-data'];let R;try{R=await Promise.all(F.map(ambil))}catch(e){if(e?.name!='OperationError')throw e;localStorage.removeItem(KK);await gerbang();R=await Promise.all(F.map(ambil))}
+ WD=R.pop();try{WG=(await import('./widget.js')).widget}catch(e){console.error(e)}
+ [BAB,KARTU,KLAS,SOAL,KASUS]=R;for(const b of BAB)byId[b.id]=b;BANK=buatSoal();for(const s of BANK)BANKi[s.id]=s;for(const k of KARTU)KARTUi[k[0]]=k;
+ if(st?.ses)ses=st.ses;rute()}catch(e){const m=$('#muat');if(m)m.textContent='Isi gagal dimuat. Periksa sambungan, lalu buka ulang halaman ini.';console.error(e)}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ses}));hot?.ready?hot.ready(mulai):mulai(hot?.data);
+luring().catch(console.error);
+}
+</script></body></html>
