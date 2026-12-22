@@ -1,5 +1,5 @@
 // Satu versi = satu cache. Model 3D disimpan halaman di cache terpisah (model3d). Berkas isi memakai nama berisi sidik jari, jadi yang tidak berubah disalin dari cache lama.
-const VERSI = '2026.12.22-f3c9', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","tiga.js","3d/ATRIBUSI.txt","isi/bc64adcef5.bin","isi/b8dad39ea7.bin","isi/fd6403e70a.bin","isi/6eaa3198d9.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/54d40b9587.bin"];
+const VERSI = '2026.12.22-cbf6', NAMA = 'siaporto-' + VERSI, BERKAS = ["./","widget.js","font.woff2","ikon.svg","ikon-180.png","ikon-192.png","manifest.webmanifest","tiga.js","3d/ATRIBUSI.txt","isi/bc64adcef5.bin","isi/b8dad39ea7.bin","isi/fd6403e70a.bin","isi/6eaa3198d9.bin","isi/3eafda1272.bin","isi/5b65d5c84e.bin","isi/211c61ae30.bin","isi/54d40b9587.bin"];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(NAMA);
   await Promise.all(BERKAS.map(async f => {

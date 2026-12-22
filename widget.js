@@ -162,16 +162,19 @@ const sarkomer=peta('Sarkomer','N01',{kotak:'400 420',awal:'a',
 // Model 3D per regio. Bentuk dari anatomi/3d/NNN.glb (Z-Anatomy, CC BY-SA 4.0); nama, keterangan, dan sudut pandang dari widget-data.json.
 const LAPIS=[['tulang','Tulang'],['ligamen','Ligamen'],['bursa','Bursa dan selubung'],['otot','Otot'],['pembuluh','Pembuluh'],['saraf','Saraf'],['lekat','Origo dan insersi']];
 const ARAH=[['Depan',[0,0,1]],['Belakang',[0,0,-1]],['Luar',[-1,0,0]],['Dalam',[1,0,0]],['Atas',[0,1,.01]],['Bawah',[0,-1,.01]]];
+const GERAK=[['kiri','Ke kiri','◀\uFE0E'],['atas','Ke atas','▲\uFE0E'],['bawah','Ke bawah','▼\uFE0E'],['kanan','Ke kanan','▶\uFE0E'],['kecil','Perkecil','−'],['besar','Perbesar','+']];
 const SERAT=`float acak(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5);}
 float derau(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(acak(i),acak(i+vec3(1,0,0)),f.x),mix(acak(i+vec3(0,1,0)),acak(i+vec3(1,1,0)),f.x),f.y),mix(mix(acak(i+vec3(0,0,1)),acak(i+vec3(1,0,1)),f.x),mix(acak(i+vec3(0,1,1)),acak(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 const model3d=bab=>({judul:'Model 3D',bab,pasang(el,D,{esc,kocok,tiga,model}){
  const w=document.createElement('div');w.className='wg m3';el.replaceChildren(w);let mati=false,buang=()=>{};
- const awal=p=>{w.innerHTML=`<div class="i"><h4>${esc(D.judul)} dalam 3D</h4><p>${p||'Putar dengan satu jari, perbesar dengan dua jari, lalu ketuk struktur untuk melihat nama dan keterangannya.'}</p><button data-m="buka">${p?'Coba lagi':'Buka model 3D'}</button></div>`;w.querySelector('button').onclick=buka};
+ const awal=p=>{w.innerHTML=`<div class="i"><h4>${esc(D.judul)} dalam 3D</h4><p>${p||'Geser satu jari untuk memutar, cubit untuk memperbesar, atau pakai tombol di bawah gambar. Ketuk struktur untuk melihat nama dan keterangannya.'}</p><button data-m="buka">${p?'Coba lagi':'Buka model 3D'}</button></div>`;w.querySelector('button').onclick=buka};
  const buka=async()=>{w.innerHTML='<div class="i"><p role="status">Menyiapkan model…</p></div>';
   try{const[T,b]=await Promise.all([tiga(),model(bab)]);const g=await new T.GLTFLoader().parseAsync(b,'');if(!mati)buang=mulai(T,g.scene)}
   catch(e){console.error(e);if(!mati)awal(/WebGL/.test(e.message)?'HP atau browser ini belum bisa menampilkan 3D. Gambar dan penjelasan di bab tetap bisa dipakai.':esc(e.message))}};
  const mulai=(T,isi)=>{
   w.innerHTML=`<div class="pg"><canvas tabindex="0" aria-label="Model 3D ${esc(D.judul)}. Pakai daftar struktur di bawah untuk memilih tanpa menyentuh gambar."></canvas><svg aria-hidden="true"></svg><div class="lb" aria-hidden="true"></div><button class="b lp" data-m="penuh" aria-pressed="false" aria-label="Layar penuh">⛶</button></div>
+  <div class="nv"><div role="group" aria-label="Fungsi satu jari dan panah"><button class="b" data-m="mode" data-v="putar" aria-pressed="true">Putar</button><button class="b" data-m="mode" data-v="geser" aria-pressed="false">Geser</button><button class="b" data-m="awal" aria-label="Kembali ke tampilan awal">Reset</button></div>
+  <div role="group" aria-label="Tombol navigasi, boleh ditahan">${GERAK.map(([k,n,t])=>`<button class="b" data-g="${k}" aria-label="${n}">${t}</button>`).join('')}</div></div>
   <div class="pn"><div class="i" aria-live="polite"></div><div class="br" role="group" aria-label="Sudut pandang">${ARAH.map(([n],i)=>`<button class="b" data-m="arah" data-v="${i}">${n}</button>`).join('')}</div>
   ${D.lihat.length?`<div class="br" role="group" aria-label="Tampilan pilihan">${D.lihat.map((l,i)=>`<button class="b" data-m="lihat" data-v="${i}">${esc(l.nama)}</button>`).join('')}</div>`:''}
   <div class="br" role="group" aria-label="Lapisan yang tampil">${LAPIS.filter(([k])=>Object.values(D.bagian).some(x=>x[1]==k)).map(([k,n])=>`<button class="b" data-m="lapis" data-v="${k}">${n}</button>`).join('')}<button class="b" data-m="label" aria-pressed="true">Label</button></div>
@@ -179,7 +182,7 @@ const model3d=bab=>({judul:'Model 3D',bab,pasang(el,D,{esc,kocok,tiga,model}){
   <p class="s">Model: Z-Anatomy dan BodyParts3D, CC BY-SA 4.0, dipotong dan diwarnai ulang. Bentuknya satu orang dewasa, jadi variasi anatomi tidak terlihat.</p></div>`;
   const $=s=>w.querySelector(s),cv=$('canvas'),pg=$('.pg'),info=$('.pn .i'),lb=$('.lb'),gr=$('.pg svg');
   const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setClearColor(0xffffff);
-  const S=new T.Scene(),K=new T.PerspectiveCamera(28,1,.05,30),C=new T.OrbitControls(K,cv);C.enableDamping=false;C.minDistance=.25;C.maxDistance=9;C.minPolarAngle=0;C.maxPolarAngle=Math.PI;C.zoomToCursor=true;
+  const S=new T.Scene(),K=new T.PerspectiveCamera(28,1,.05,30),C=new T.OrbitControls(K,cv);C.enableDamping=false;C.minDistance=.12;C.maxDistance=9;C.maxTargetRadius=1.3;C.minPolarAngle=0;C.maxPolarAngle=Math.PI;C.zoomToCursor=true;
   const lampu=new T.DirectionalLight(0xffffff,2.1);lampu.position.set(-.6,.9,1);K.add(lampu);S.add(K,new T.HemisphereLight(0xffffff,0x9a8878,1.5),isi);
   const B={},urut=[];
   for(const o of isi.children){const n=o.userData.name||o.name,d=D.bagian[n];if(!d){o.visible=false;continue}
@@ -205,8 +208,14 @@ const model3d=bab=>({judul:'Model 3D',bab,pasang(el,D,{esc,kocok,tiga,model}){
    R.setRenderTarget(RT);R.setClearColor(0);R.clear();const cs=R.outputColorSpace;R.render(S,K);R.setRenderTarget(null);R.setClearColor(0xffffff);
    for(const x of a)for(const m of x.m){m.material=m.userData.a;m.visible=true}
    const p=new Uint8Array(W*H*4);R.readRenderTargetPixels(RT,0,0,W,H,p);return{W,H,di:(x,y)=>{const i=((H-1-y)*W+x)*4;return p[i]+p[i+1]*256}}};
-  const lukisLabel=()=>{tunda=0;if(mati)return;if(R.getPixelRatio()!=RASIO){rasio(RASIO);gambar()}lb.replaceChildren();gr.replaceChildren();if(!label||tebak)return;
-   const{W,H,di}=peta(),n=new Map;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=di(x,y);if(i){let a=n.get(i);if(!a)n.set(i,a={x:0,y:0,n:0,p:[]});a.x+=x;a.y+=y;a.n++;a.p.push(x,y)}}
+  // Titik putar dipindah ke permukaan di tengah layar, supaya bagian yang diperbesar tidak terlempar saat diputar. Gambar tidak bergeser.
+  const sinar=new T.Raycaster,mata=new T.Vector3;let diam=false;
+  const poros=({W,H,di})=>{K.getWorldDirection(mata);let j=-K.position.dot(mata);
+   if(C.getDistance()<2.2){let k=1e9,q;for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3){const d=(x-W/2)**2+(y-H/2)**2;if(d<k&&di(x,y)){k=d;q=[x,y]}}
+    if(!q)return;sinar.setFromCamera(new T.Vector2((q[0]+.5)/W*2-1,1-(q[1]+.5)/H*2),K);const h=sinar.intersectObjects(urut[di(...q)-1]?.m||[],false)[0];if(!h)return;j=h.point.sub(K.position).dot(mata)}
+   if(j<=C.minDistance||j>=C.maxDistance)return;C.target.copy(K.position).addScaledVector(mata,j);diam=true;C.update();diam=false};
+  const lukisLabel=()=>{tunda=0;if(mati)return;if(R.getPixelRatio()!=RASIO){rasio(RASIO);gambar()}lb.replaceChildren();gr.replaceChildren();const pt=peta(),{W,H,di}=pt;poros(pt);if(!label||tebak)return;
+   const n=new Map;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=di(x,y);if(i){let a=n.get(i);if(!a)n.set(i,a={x:0,y:0,n:0,p:[]});a.x+=x;a.y+=y;a.n++;a.p.push(x,y)}}
    const muat=Math.floor(pg.clientHeight/48),L=[...n].map(([i,a])=>({b:urut[i-1],...a})).filter(a=>a.b&&(a.b===pil||!a.b.latar&&a.b.lapis!='lekat'&&a.n>=14)||a.b?.lapis=='lekat'&&a.n>=14)
     .map(a=>{const u=utama.indexOf(a.b.n);return{...a,s:a.b===pil?1e9:a.b.lapis=='lekat'?2e6+a.n:u>=0?1e6-u:a.n}}).sort((a,b)=>b.s-a.s);
    const nama=new Set,kiri=[],kanan=[];
@@ -227,10 +236,20 @@ const model3d=bab=>({judul:'Model 3D',bab,pasang(el,D,{esc,kocok,tiga,model}){
   const pilih=x=>{for(const m of pil?.m||[])m.material.emissive.set(0);pil=x;for(const m of x?.m||[])m.material.emissive.set(0x4a3400);tulis();berubah()};
   const tulis=()=>{if(tebak){info.innerHTML=`<h4>Tunjukkan: ${esc(tebak.x.label)}</h4><p>${tebak.p||'Ketuk strukturnya pada model. Model boleh diputar dulu.'}</p><button data-m="${tebak.ok?'tebak':'serah'}">${tebak.ok?'Berikutnya':'Tunjukkan jawabannya'}</button> ${tebak.s?`<button class="b" data-m="kupas">Sembunyikan ${esc(tebak.s.label)}</button> `:''}<button class="b" data-m="selesai">Selesai</button>`;return}
    if(!pil){info.innerHTML=`<p>Ketuk satu struktur, atau mulai kuis menunjuk struktur.</p><button data-m="tebak">Kuis tunjuk struktur</button> <button class="b" data-m="ulang">Tampilkan semua</button>`;return}
-   const k=D.info[pil.n],l=LAPIS.find(a=>a[0]==pil.lapis)[1];info.innerHTML=`<h4>${esc(pil.label)}</h4>${k?dl(k,esc):`<p class="s">${pil.lapis=='lekat'?pil.latar=='e'?'Insersi (biru)':'Origo (merah)':l}</p>`}<button data-m="hanya">Hanya ini</button> <button class="b" data-m="sembunyi">Sembunyikan</button> <button class="b" data-m="ulang">Tampilkan semua</button>`};
+   const k=D.info[pil.n],l=LAPIS.find(a=>a[0]==pil.lapis)[1];info.innerHTML=`<h4>${esc(pil.label)}</h4>${k?dl(k,esc):`<p class="s">${pil.lapis=='lekat'?pil.latar=='e'?'Insersi (biru)':'Origo (merah)':l}</p>`}<button data-m="dekat">Dekatkan</button> <button class="b" data-m="hanya">Hanya ini</button> <button class="b" data-m="sembunyi">Sembunyikan</button> <button class="b" data-m="ulang">Tampilkan semua</button>`};
   const semua=()=>{for(const x of urut)x.on=true;lap.clear();for(const[k]of LAPIS)if(k!='lekat')lap.add(k);tombol()};
-  const lihat=l=>{pilih(null);for(const x of urut)x.on=!(l.tutup||[]).includes(x.n);lap.clear();l.lapis.forEach(k=>lap.add(k));utama=l.utama||D.utama||[];tombol();arah(l.arah,l.pusat,l.r)};
-  const A={arah:v=>arah(ARAH[v][1]),lihat:v=>lihat(D.lihat[v]),lapis:v=>{lap.has(v)?lap.delete(v):lap.add(v);tombol();berubah()},
+  let rumah=()=>arah(ARAH[0][1]);
+  const lihat=l=>{pilih(null);for(const x of urut)x.on=!(l.tutup||[]).includes(x.n);lap.clear();l.lapis.forEach(k=>lap.add(k));utama=l.utama||D.utama||[];tombol();(rumah=()=>arah(l.arah,l.pusat,l.r))()};
+  let geser=false;
+  // Tombol navigasi: sekali ketuk satu langkah, ditahan bergerak terus.
+  let tahan=null;const gerak=(g,ms)=>{const d=ms/1000,x=(g=='kanan')-(g=='kiri'),y=(g=='bawah')-(g=='atas');
+   if(x||y){if(geser)C.pan(x*300*d,y*300*d);else{x&&C.rotateLeft(x*1.4*d);y&&C.rotateUp(y*1.4*d)}}else{K.position.sub(C.target).multiplyScalar(Math.exp((g=='kecil'?1.3:-1.3)*d)).add(C.target);C.update()}};
+  const mulaiGerak=g=>{const t={g,lepas:false};tahan=t;let a=performance.now(),n=0;const f=b=>{if(mati||tahan!==t)return;const ms=Math.min(50,b-a);a=b;if(ms>0){n+=ms;gerak(g,ms)}if(!t.lepas||n<200)requestAnimationFrame(f);else tahan=null};requestAnimationFrame(f)};
+  const lepas=()=>{if(tahan)tahan.lepas=true};
+  for(const b of w.querySelectorAll('[data-g]')){b.addEventListener('pointerdown',e=>{if(e.button)return;b.setPointerCapture(e.pointerId);mulaiGerak(b.dataset.g)});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,lepas);
+   b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('click',e=>{if(!e.detail){mulaiGerak(b.dataset.g);lepas()}})}
+  const dekat=()=>{const k=new T.Box3;for(const m of pil.m)k.expandByObject(m);const b=k.getBoundingSphere(new T.Sphere);arah(K.position.clone().sub(C.target).toArray(),b.center.toArray(),Math.max(b.radius,.05))};
+  const A={arah:v=>(rumah=()=>arah(ARAH[v][1]))(),awal:()=>rumah(),dekat,mode:v=>{geser=v=='geser';C.touches.ONE=geser?T.TOUCH.PAN:T.TOUCH.ROTATE;C.mouseButtons.LEFT=geser?T.MOUSE.PAN:T.MOUSE.ROTATE;for(const b of w.querySelectorAll('[data-m=mode]'))b.setAttribute('aria-pressed',(b.dataset.v=='geser')==geser)},lihat:v=>lihat(D.lihat[v]),lapis:v=>{lap.has(v)?lap.delete(v):lap.add(v);tombol();berubah()},
    label:(v,b)=>{label=!label;b.setAttribute('aria-pressed',label);berubah()},penuh:(v,b)=>{const p=w.classList.toggle('penuh');b.setAttribute('aria-pressed',p);b.textContent=p?'Tutup':'⛶'},
    sembunyi:()=>{pil.on=false;pilih(null)},ulang:()=>{semua();utama=D.utama||[];pilih(null)},
    hanya:()=>{const n=pil.label.toLowerCase();for(const x of urut)x.on=x===pil||x.lapis=='tulang'||x.lapis=='lekat'&&n.includes(x.label.toLowerCase());lap.add('tulang').add('lekat').add(pil.lapis);tombol();berubah()},
@@ -243,7 +262,7 @@ const model3d=bab=>({judul:'Model 3D',bab,pasang(el,D,{esc,kocok,tiga,model}){
   cv.addEventListener('pointerup',e=>{if(!t0||Math.hypot(e.clientX-t0[0],e.clientY-t0[1])>8)return;const r=cv.getBoundingClientRect(),{W,H,di}=peta(),x=Math.round((e.clientX-r.left)/2),y=Math.round((e.clientY-r.top)/2);let k=0;
    for(let d=0;d<6&&!k;d++)for(let i=-d;i<=d&&!k;i++)for(let j=-d;j<=d&&!k;j++)if(x+i>=0&&x+i<W&&y+j>=0&&y+j<H)k=di(x+i,y+j);
    const b=urut[k-1]||null;if(!tebak)return pilih(b);if(!b||tebak.ok)return;tebak.ok=b.label==tebak.x.label;tebak.s=tebak.ok?null:b;tebak.p=tebak.ok?'<b>Benar.</b>':`Itu ${esc(b.label)}. Coba lagi, atau sembunyikan dulu bila menutupi.`;tebak.ok?pilih(b):tulis()});
-  C.addEventListener('change',()=>{rasio(Math.min(1,RASIO));berubah()});
+  C.addEventListener('change',()=>{if(diam)return;C.rotateSpeed=Math.min(.7,Math.max(.3,.35*Math.sqrt(C.getDistance())));rasio(Math.min(1,RASIO));berubah()});
   const df=$('.df'),cari=$('input'),isiDaftar=()=>{const q=cari.value.toLowerCase();df.innerHTML=urut.filter(x=>x.lapis!='lekat'&&x.label.toLowerCase().includes(q)).sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<button class="b" data-m="pilih" data-v="${esc(x.n)}">${esc(x.label)}</button>`).join('')||'<p class="s">Tidak ada struktur dengan nama itu.</p>'};
   cari.addEventListener('input',isiDaftar);isiDaftar();
   const uk=()=>{R.setSize(pg.clientWidth,pg.clientHeight,false);K.aspect=pg.clientWidth/pg.clientHeight;K.updateProjectionMatrix();berubah();gambar()},ro=new ResizeObserver(uk);ro.observe(pg);uk();

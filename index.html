@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>SiapOrto</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0e11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SiapOrto"><style>@font-face{font-family:"Hanken Grotesk";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}</style><script>window.PAKET={"versi":"2026.12.22-f3c9","garam":"gsXPRcYwPgm+KA5cE3v9HQ==","putaran":600000,"berkas":{"bab":"isi/bc64adcef5.bin","kartu":"isi/b8dad39ea7.bin","klasifikasi":"isi/fd6403e70a.bin","soal":"isi/6eaa3198d9.bin","kasus":"isi/3eafda1272.bin","alur-A":"isi/5b65d5c84e.bin","alur-S":"isi/211c61ae30.bin","widget-data":"isi/54d40b9587.bin"}}</script><style>.wg{margin:12px 0 20px}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0e11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SiapOrto"><style>@font-face{font-family:"Hanken Grotesk";src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}</style><script>window.PAKET={"versi":"2026.12.22-cbf6","garam":"gsXPRcYwPgm+KA5cE3v9HQ==","putaran":600000,"berkas":{"bab":"isi/bc64adcef5.bin","kartu":"isi/b8dad39ea7.bin","klasifikasi":"isi/fd6403e70a.bin","soal":"isi/6eaa3198d9.bin","kasus":"isi/3eafda1272.bin","alur-A":"isi/5b65d5c84e.bin","alur-S":"isi/211c61ae30.bin","widget-data":"isi/54d40b9587.bin"}}</script><style>.wg{margin:12px 0 20px}
 .wg .wg{margin:0}
 .wg *{box-sizing:border-box;min-width:0}
 .wg .d{display:grid;gap:16px}
@@ -33,7 +33,7 @@
 .wg .on circle.t{fill:#ffd04a}
 .wg .pil circle.t{fill:#fff;stroke:#ffd04a;stroke-width:5}
 @media(min-width:820px){.wg .d{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.m3 .pg{position:relative;height:min(66vh,130vw);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.m3 .pg{position:relative;height:min(58vh,130vw);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .m3 canvas{display:block;width:100%;height:100%;outline-offset:-3px}
 .m3 .pg svg,.m3 .lb{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
 .m3 .pg svg path{stroke:#222;stroke-width:1;fill:none}
@@ -43,6 +43,11 @@
 .m3 .lb .ka{right:5px;text-align:right}
 .m3 .lb .p{color:#8a3b00;font-weight:800}
 .wg.m3 .lp{position:absolute;top:0;right:4px;min-height:40px;padding:4px 10px;font-size:13px;background:#fff;color:#111;border-color:#bbb}
+.m3 .nv{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.m3 .nv>div{display:flex;gap:6px;flex:1 1 300px}
+.wg.m3 .nv button{flex:1;min-height:46px;margin:0;padding:6px 4px;font-size:15px;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wg.m3 .nv button[data-g]{font-size:20px;line-height:1}
+.wg.m3 .nv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .m3 .pn{display:grid;gap:12px;margin-top:12px}
 .m3 .br{display:flex;flex-wrap:wrap;gap:6px}
 .wg.m3 .br button{min-height:42px;margin:0;padding:6px 12px;font-size:15px;font-weight:600}
@@ -51,7 +56,8 @@
 .m3 input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .m3.penuh{position:fixed;inset:0;z-index:99;margin:0;background:var(--bg);display:flex;flex-direction:column}
 .m3.penuh .pg{flex:1;height:auto;border-radius:0}
-.m3.penuh .pn{max-height:38vh;overflow:auto;margin:0;padding:10px 12px}
+.m3.penuh .nv{margin:8px 12px 0}
+.m3.penuh .pn{max-height:28vh;overflow:auto;margin:0;padding:10px 12px}
 @media(min-width:820px){.m3 .lb span{font-size:14px;max-width:24%}.m3 .pg{height:min(72vh,760px)}}
 </style>
 <style>
@@ -146,9 +152,9 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kocok=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let BAB=[],KARTU=[],KLAS=[],SOAL=[],KASUS=[],byId={},ses=null,timer=0;
-const BUKU={A:'Apley',S:'Salter',T:'Tambahan',N:'Anatomi'};
+const BUKU={A:'Apley',S:'Salter',T:'Sumber lain',N:'Anatomi'};
 const bagian=b=>b.buku!='A'?b.buku:b.no<13?'A1':b.no<22?'A2':'A3';
-const SEK={A1:'Apley: ortopedi umum',A2:'Apley: ortopedi regional',A3:'Apley: trauma',S:'Salter',T:'Tambahan: penting untuk ujian'};
+const SEK={A1:'Apley: Ortopedi umum',A2:'Apley: Ortopedi regional',A3:'Apley: Trauma',S:'Salter',T:'Sumber lain'};
 const REG=[['Leher','A17 A28 N02'],['Bahu','A13 A24 N03'],['Siku','A14 A25 N04 N05'],['Pergelangan','A15 A26 N05 N06'],['Tangan','A16 A27 N06'],['Punggung','A18 A28 S11 N02'],['Panggul','A19 A30 S13 N08'],['Pelvis','A29 N07'],['Lutut','A20 A31 N09'],['Kaki','A21 A32 N10']];
 const idsR=r=>r[1].split(' ').filter(i=>byId[i]);
 
@@ -183,7 +189,7 @@ const buatSoal=()=>{const L=SOAL.map(s=>({...s,jenis:'v'}));for(const k of KLAS)
   L.push({id:`k-${k.id}-${i}b`,bab:k.bab[0],k:1,q:`Apa ciri ${k.nama} ${/^\w{1,4}$/.test(t[0])?'tipe ':''}${t[0]}?`,a:[t[1],...lain.map(x=>x[1])],e:daftar})});
  L.push({id:`k-${k.id}-n`,bab:k.bab[0],k:1,q:`Klasifikasi mana yang dipakai untuk: ${k.topik}?`,a:[k.nama,...KLAS.filter(x=>x.id!=k.id&&x.topik!=k.topik&&!(x.reg==k.reg&&x.topik.split(' ')[1]==k.topik.split(' ')[1]&&x.bab[0]==k.bab[0])).map(x=>x.nama)],e:daftar})}return L};
 let BANK=[];
-const LINGKUP=[['semua','Semua'],['A1','Apley umum'],['A2','Apley regional'],['A3','Apley trauma'],['S','Salter'],['T','Tambahan'],['N','Anatomi'],['k','Klasifikasi'],['v','Kasus dan konsep']];
+const LINGKUP=[['semua','Semua'],['A1','Apley umum'],['A2','Apley regional'],['A3','Apley trauma'],['S','Salter'],['T','Sumber lain'],['N','Anatomi'],['k','Klasifikasi'],['v','Kasus dan konsep']];
 let lingkup='semua';
 const saring=(l=lingkup)=>BANK.filter(s=>l=='semua'||(l=='k'?s.k:l=='v'?s.jenis:l.length==3?s.bab==l:bagian(byId[s.bab])==l));
 const saringK=(l=lingkup)=>KARTU.filter(k=>/^(semua|k|v)$/.test(l)||(l.length==3?k[1]==l:bagian(byId[k[1]])==l));
@@ -194,7 +200,7 @@ const mulaiKartu=L=>{if(!L.length)return;ses={t:'c',ids:L.map(k=>k[0]),i:0,buka:
 let BANKi={},KARTUi={};
 
 /* ---------- tampilan ---------- */
-const liBab=b=>`<a class="li ${b.buku}" href="#${b.id.toLowerCase()}"><span class="no">${b.no}</span><span><b>${esc(b.judul)}</b><span class="sm mut">${BUKU[b.buku]}, ${esc(b.sumber.replace(/^Chapter \d+, /,''))}</span></span>${S.r[b.id]?.[0]?'<span class="done">Selesai</span>':''}</a>`;
+const liBab=b=>`<a class="li ${b.buku}" href="#${b.id.toLowerCase()}"><span class="no">${b.no}</span><span><b>${esc(b.judul)}</b><span class="sm mut">${b.buku=='T'?esc(b.sumber[0].toUpperCase()+b.sumber.slice(1)):`${BUKU[b.buku]}, ${esc(b.sumber.replace(/^Chapter \d+, /,''))}`}</span></span>${S.r[b.id]?.[0]?'<span class="done">Selesai</span>':''}</a>`;
 const film=()=>{
  // rangka tampak depan; sisi kanan dicerminkan
  let r='',v='';for(let i=0;i<8;i++){const y=106+i*11.5,w=[24,33,39,43,45,45,42,36][i];r+=`<path d="M180 ${y}c${-w*.6} -9 ${-w} 2 ${-w} ${15+i}c0 9 ${w*.35} 12 ${w*(i<6?.86:.5)} ${i<6?9-i*.3:14}"/>`}
@@ -233,12 +239,15 @@ const V={
   ${Object.keys(TERBUKA).length?`<h2 style="margin-top:28px">Sumber model anatomi</h2><p>Model dan gambar 3D diolah dari Z-Anatomy, lisensi CC BY-SA 4.0. <a href="3d/ATRIBUSI.txt" target="_blank" rel="noopener">Rincian perubahan dan lisensi</a></p>`:''}
   <h2 style="margin-top:28px">Pindahkan riwayat belajar</h2><p>Buat kode di HP lama, kirim ke diri sendiri, lalu tempel di HP lain. Riwayat digabung, bukan ditimpa.</p>
   <label for="kode">Kode riwayat</label><textarea class="kode" id="kode" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button class="btn" data-do="ekspor">Buat dan salin kode</button><button class="btn" data-do="impor">Gabungkan kode ini</button></div><p id="kodestatus" aria-live="polite" style="margin-top:10px"></p>`},
- bab(){return `<h1>Bab</h1><p class="mut">Tiap bab berisi inti, tabel, jebakan, dan pearl ujian.</p>${Object.entries(SEK).map(([k,n])=>`<h2 class="grp" id="bg${k}">${n}</h2>${BAB.filter(b=>bagian(b)==k).map(liBab).join('')}`).join('')}`},
+ bab(){const K={A:'Buku utama: ortopedi umum, regional, dan trauma',S:'Dasar jaringan, kelainan pada anak, dan fraktur',T:'Pelengkap untuk ujian, sebagian besar dari luar kedua buku'};
+  return `<h1>Bab</h1><p class="mut">Pilih sumbernya dulu.</p>${Object.entries(K).map(([k,t])=>{const L=BAB.filter(b=>b.buku==k),d=L.filter(b=>S.r[b.id]?.[0]).length;return`<a class="li ${k}" href="#buku-${k.toLowerCase()}"><span class="no">${L.length}</span><span><b>${BUKU[k]}</b><span class="sm mut">${t}</span></span><span class="sm mut">${d} dari ${L.length} selesai</span></a>`}).join('')}`},
+ buku(k){const G=Object.entries(SEK).filter(([s])=>s[0]==k);
+  return `<p class="sm" style="margin:0 0 4px"><a href="#bab">Semua sumber</a></p><h1>${BUKU[k]}</h1><p class="mut">Tiap bab berisi inti, tabel, jebakan, dan pearl ujian.</p>${G.length>1?`<div class="lompat"><div class="chips" style="padding-top:0">${G.map(([s,n])=>`<button data-ke="bg${s}">${n.split(': ')[1]}</button>`).join('')}</div></div>`:''}${G.map(([s,n])=>`${G.length>1?`<h2 class="grp" id="bg${s}">${n.split(': ')[1]}</h2>`:''}${BAB.filter(b=>bagian(b)==s).map(liBab).join('')}`).join('')}`},
  daerah(n){const r=REG.find(r=>r[0].toLowerCase()==n);if(!r)return V.bab();const ids=idsR(r),k=KLAS.filter(k=>k.bab.some(b=>ids.includes(b))&&(n!='pelvis'||/pelvis/i.test(k.topik)||k.id=='tile'||k.id=='yb'));
   return `<h1>${r[0]}</h1><p class="mut">Mulai dari bab regional, lalu cederanya.</p>${ids.map(i=>liBab(byId[i])).join('')}${k.length?`<h2 style="margin-top:28px">Klasifikasi terkait</h2>${k.map(kartuKlas).join('')}`:''}`},
  isiBab(id,sek){const b=byId[id],i=BAB.indexOf(b),nk=KARTU.filter(k=>k[1]==id).length,ns=BANK.filter(s=>s.bab==id).length,kl=KLAS.filter(k=>k.bab.includes(id));
   const nm={'Algoritma / Alur Kerja':'Alur','Prosedur / Langkah Kerja':'Prosedur','Pitfalls':'Jebakan','Pearl Ujian':'Pearl ujian','Konteks Lokal':'Indonesia','Inti Bab':'Inti','Catatan Antar-buku':'Beda buku','Sumber luar buku':'Sumber'};
-  return `<p class="tag${b.buku}" style="margin:0 0 4px">${BUKU[b.buku]} bab ${b.no}</p><h1>${esc(b.judul)}</h1><p class="src" style="margin-top:8px">${esc(b.sumber[0].toUpperCase()+b.sumber.slice(1))}. ${b.relevansi?'Di praktik: '+b.relevansi+'.':''}</p>
+  return `<p style="margin:0 0 4px"><a class="tag${b.buku}" href="#${b.buku=='N'?'anatomi':'buku-'+b.buku.toLowerCase()}">${BUKU[b.buku]}</a> <span class="tag${b.buku}">bab ${b.no}</span></p><h1>${esc(b.judul)}</h1><p class="src" style="margin-top:8px">${esc(b.sumber[0].toUpperCase()+b.sumber.slice(1))}. ${b.relevansi?'Di praktik: '+b.relevansi+'.':''}</p>
   <div class="lompat"><div class="chips" style="padding-top:0">${b.sec.map((s,j)=>`<button data-ke="s${j}">${nm[s[0]]||s[0]}</button>`).join('')}${kl.length?'<button data-ke="skl">Klasifikasi</button>':''}</div></div>
   <div class="isi">${b.sec.map((s,j)=>`<section id="s${j}"><h2>${nm[s[0]]||s[0]}</h2>${s[1]}</section>`).join('')}</div>${kl.length?`<section id="skl"><h2>Klasifikasi di bab ini</h2>${kl.map(kartuKlas).join('')}</section>`:''}
   <div class="akhir"><button class="btn ${S.r[id]?.[0]?'':'p'}" data-do="baca" data-id="${id}">${S.r[id]?.[0]?'Selesai dibaca (ketuk untuk batal)':'Tandai selesai dibaca'}</button><button class="btn" data-do="kartubab" data-id="${id}">Hafalkan ${nk} kartu bab ini</button>${ns?`<button class="btn" data-do="soalbab" data-id="${id}">Kerjakan ${ns} soal bab ini</button>`:''}
@@ -303,7 +312,8 @@ const rute=(diam)=>{clearInterval(timer);for(const f of BERSIH.splice(0))try{f()
  else if(m=/^k-([\w-]+)$/.exec(h)){fReg='Semua';html=V.klasifikasi();akt='klasifikasi'}
  else if(m=/^daerah-(\w+)$/.exec(h)){html=V.daerah(m[1]);akt='beranda'}
  else if((m=/^g-(\w+)$/.exec(h))&&WG[m[1]]){html=V.gambar(m[1]);akt='anatomi'}
- else if(V[h]&&!['isiBab','daerah','gambar'].includes(h))html=V[h]();
+ else if(m=/^buku-([ast])$/.exec(h)){html=V.buku(m[1].toUpperCase());akt='bab'}
+ else if(V[h]&&!['buku','isiBab','daerah','gambar'].includes(h))html=V[h]();
  if(!html){html=V.beranda();akt='beranda'}if(akt=='sesi'||akt=='kasus')akt='latihan';if(akt=='aplikasi')akt='beranda';
  app.innerHTML=html;for(const a of $$('nav.tab a'))a.hash=='#'+akt?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');rapikan();
  if(!diam){scrollTo(0,0);if(h.startsWith('k-')){const e=document.getElementById(h);if(e){e.open=true;e.scrollIntoView({block:'start'})}}
